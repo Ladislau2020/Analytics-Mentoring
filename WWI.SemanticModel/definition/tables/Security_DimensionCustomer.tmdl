@@ -1,0 +1,28 @@
+table Security_DimensionCustomer
+	lineageTag: 219032f8-b697-463e-b95d-620d5b5e9f8a
+
+	column Email
+		lineageTag: b82f07af-cc9a-4cf3-964a-d806de2f18d9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Email]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Security_DimensionCustomer = calculated
+		mode: import
+		source = ```
+				
+				DATATABLE(
+				    "Email", STRING,
+				    {   {"mario@wwi.com"}, 
+				        {"abel@wwi.com"},   
+				        {"angelino@wwi.com"},
+				        {"ladislau@wwi.com"}
+				    }
+				)
+				
+				```
+
+	annotation PBI_Id = 9f2e144a55f14501bbaa37289fa7ec15
+

@@ -1,0 +1,190 @@
+table 'Fact Order'
+	lineageTag: cd6074f0-970f-417b-8de6-155d22a1525c
+
+	column 'Order Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: b21d3e9b-fa15-4adb-b260-cb66343605fc
+		summarizeBy: count
+		sourceColumn: Order Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'City Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 21ac6da8-d4fe-4d91-b7d7-4d33e02b11e1
+		summarizeBy: none
+		sourceColumn: City Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b537b59-9b91-4e6d-ae0a-97380a367340
+		summarizeBy: none
+		sourceColumn: Customer Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stock Item Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: e335cc6b-2d7c-4acb-9bb1-c64621c4ad68
+		summarizeBy: none
+		sourceColumn: Stock Item Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Order Date Key'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0d840b01-f003-4662-b945-7b79b44e17a7
+		summarizeBy: none
+		sourceColumn: Order Date Key
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Picked Date Key'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d0af8ea9-727b-4def-a4ff-e35c8ba159a6
+		summarizeBy: none
+		sourceColumn: Picked Date Key
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Salesperson Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d1f3ab1-36f5-47c8-84b8-a24156c230b7
+		summarizeBy: count
+		sourceColumn: Salesperson Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Picker Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 20332943-5d10-4156-9604-d9bb463dcc4c
+		summarizeBy: none
+		sourceColumn: Picker Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Order ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c40655a-afc7-41e9-ab6c-3c76a6af6c0f
+		summarizeBy: count
+		sourceColumn: WWI Order ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Backorder ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: ac9cc382-4e29-4813-bb8d-dcdbfcd0cd31
+		summarizeBy: count
+		sourceColumn: WWI Backorder ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 20ad4b50-1af9-48b8-94a3-fc3433ba84a2
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Package
+		dataType: string
+		lineageTag: 386ac19f-c964-4906-aabb-5c1bcaeee953
+		summarizeBy: none
+		sourceColumn: Package
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d6f67cb-586b-4ea9-b3e2-87383113a903
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit Price'
+		dataType: double
+		lineageTag: f8d84c00-7c7e-463c-a10e-fcb872029724
+		summarizeBy: sum
+		sourceColumn: Unit Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Tax Rate'
+		dataType: double
+		lineageTag: c276f843-59f3-4dd1-bc48-0a464e94a45b
+		summarizeBy: sum
+		sourceColumn: Tax Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Excluding Tax'
+		dataType: double
+		lineageTag: 1dd313d1-8d26-406b-a8f2-f9d9fb53f3e9
+		summarizeBy: sum
+		sourceColumn: Total Excluding Tax
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Tax Amount'
+		dataType: double
+		lineageTag: 8a434cc2-49e1-4b21-bcfb-cd2869513d4e
+		summarizeBy: sum
+		sourceColumn: Tax Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Including Tax'
+		dataType: double
+		lineageTag: 54fec522-aedf-4885-8d3b-b88cbe99f56d
+		summarizeBy: sum
+		sourceColumn: Total Including Tax
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Lineage Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 0928de36-78aa-4614-8855-c043fa231018
+		summarizeBy: count
+		sourceColumn: Lineage Key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact Order' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-HL02RKLV\SQLEXPRESS01", "WideWorldImportersDW"),
+				    Fact_Order = Source{[Schema="Fact",Item="Order"]}[Data]
+				in
+				    Fact_Order
+

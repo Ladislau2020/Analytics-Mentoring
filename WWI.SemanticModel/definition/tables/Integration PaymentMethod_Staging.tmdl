@@ -1,0 +1,68 @@
+table 'Integration PaymentMethod_Staging'
+	lineageTag: 6daac453-1593-4fcd-82a1-d94164034945
+
+	column 'Payment Method Staging Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8363f963-132e-4fa1-b5f6-1470ccc84789
+		summarizeBy: count
+		sourceColumn: Payment Method Staging Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Payment Method ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: e3bb4b8a-b0f6-422e-9cb2-2fa32ac4ceb8
+		summarizeBy: count
+		sourceColumn: WWI Payment Method ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Method'
+		dataType: string
+		lineageTag: ba0aeda9-ec30-46a4-8303-d9060a0956e2
+		summarizeBy: none
+		sourceColumn: Payment Method
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valid From'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 894391f6-7874-49ef-a64d-49a85114f63a
+		summarizeBy: none
+		sourceColumn: Valid From
+
+		variation Variation
+			isDefault
+			relationship: f69d262b-ef7c-4620-a251-9172b9aab9b0
+			defaultHierarchy: LocalDateTable_9b69e915-e9e4-4e06-a517-485cc065aa6a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valid To'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 79671cdb-8879-4962-a8b7-e7906f6ace3b
+		summarizeBy: none
+		sourceColumn: Valid To
+
+		variation Variation
+			isDefault
+			relationship: ef795e16-8d0a-4b1b-bf2e-ab020e9d29cc
+			defaultHierarchy: LocalDateTable_dc9ff59c-a63c-4f6b-a390-201656e5da6b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Integration PaymentMethod_Staging' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-HL02RKLV\SQLEXPRESS01", "WideWorldImportersDW"),
+				    Integration_PaymentMethod_Staging = Source{[Schema="Integration",Item="PaymentMethod_Staging"]}[Data]
+				in
+				    Integration_PaymentMethod_Staging
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,113 @@
+table 'Fact Movement'
+	lineageTag: 60d3d9f9-8132-4f82-bfea-f473337758d2
+
+	column 'Movement Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 84037fbd-6c96-42a3-84b7-ae85d61a18ec
+		summarizeBy: count
+		sourceColumn: Movement Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Key'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 69044ffa-f4f9-471f-a136-b4ccb1de5bb1
+		summarizeBy: none
+		sourceColumn: Date Key
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Stock Item Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: c5edb58f-4b74-4706-83b2-bfb7122f6e77
+		summarizeBy: none
+		sourceColumn: Stock Item Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c0de138-7267-4e8b-8554-4aeb591b67f7
+		summarizeBy: none
+		sourceColumn: Customer Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Supplier Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 55af0d5f-7f5b-4954-8fa2-01c5d875904e
+		summarizeBy: none
+		sourceColumn: Supplier Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Type Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: e5df9c5b-a42f-450c-9a21-4b18814423c5
+		summarizeBy: none
+		sourceColumn: Transaction Type Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Stock Item Transaction ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 025a9a09-8198-4cc1-8bc6-bac068ceed1a
+		summarizeBy: count
+		sourceColumn: WWI Stock Item Transaction ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Invoice ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3e7b21e2-7bf4-40e2-a58a-ac5db2c7c770
+		summarizeBy: count
+		sourceColumn: WWI Invoice ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Purchase Order ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f82ca8a-bb63-4bec-91bf-37981e9d16bf
+		summarizeBy: count
+		sourceColumn: WWI Purchase Order ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 56ebb08f-deeb-4b85-b18d-283313df000a
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lineage Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: e922822b-f6e6-4e3e-8a6a-30368bb0b98d
+		summarizeBy: count
+		sourceColumn: Lineage Key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact Movement' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-HL02RKLV\SQLEXPRESS01", "WideWorldImportersDW"),
+				    Fact_Movement = Source{[Schema="Fact",Item="Movement"]}[Data]
+				in
+				    Fact_Movement
+

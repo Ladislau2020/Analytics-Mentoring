@@ -1,0 +1,140 @@
+table 'Dimension City'
+	lineageTag: 88140641-4ffa-4559-97cd-736e60e16cc9
+
+	column 'City Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 07bffa84-e5ea-4331-b746-8818ffccad3f
+		summarizeBy: none
+		sourceColumn: City Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI City ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 712735cb-896b-41fd-af92-a6cdb863a832
+		summarizeBy: count
+		sourceColumn: WWI City ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 010e004f-8bcc-4f6f-9b6b-a9057aec4d8e
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'State Province'
+		dataType: string
+		lineageTag: 71b008ff-85d8-4c34-a547-ece561b85779
+		summarizeBy: none
+		sourceColumn: State Province
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 367a323a-3075-4685-b8b3-62e231ce60c3
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Continent
+		dataType: string
+		lineageTag: a1290249-3446-449d-aa74-d02b44d27d1b
+		summarizeBy: none
+		sourceColumn: Continent
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Territory'
+		dataType: string
+		lineageTag: 612b5ea2-1492-4610-98bd-a85234042601
+		summarizeBy: none
+		sourceColumn: Sales Territory
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 6a89d078-e1e4-45e3-86ab-ebf64bd4a881
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subregion
+		dataType: string
+		lineageTag: 048eddff-892a-4f1d-b031-e30ea0ad4119
+		summarizeBy: none
+		sourceColumn: Subregion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		lineageTag: 2bc4dc81-98ec-4286-88fd-6fe2005e29ba
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Latest Recorded Population'
+		dataType: int64
+		formatString: 0
+		lineageTag: 22bbcb9e-4830-44df-9966-e1b6202e39ad
+		summarizeBy: sum
+		sourceColumn: Latest Recorded Population
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valid From'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a26e78f4-fd01-4e29-8b7a-146aa2304852
+		summarizeBy: none
+		sourceColumn: Valid From
+
+		variation Variation
+			isDefault
+			relationship: 78f256bf-61c9-4538-9f81-ccf4ebd815a4
+			defaultHierarchy: LocalDateTable_84c8a99c-a988-4dbf-ba25-3ff807039542.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valid To'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 122ea26d-c00d-43cf-8bcc-997a4e7a7c12
+		summarizeBy: none
+		sourceColumn: Valid To
+
+		variation Variation
+			isDefault
+			relationship: e58f0857-cde5-46dc-b557-f933c278b947
+			defaultHierarchy: LocalDateTable_14a700ee-cca9-4978-b81f-a3668fca1715.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lineage Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f32497b-ad7d-40ad-81c0-86f9e4a7afc3
+		summarizeBy: count
+		sourceColumn: Lineage Key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dimension City' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-HL02RKLV\SQLEXPRESS01", "WideWorldImportersDW"),
+				    Dimension_City = Source{[Schema="Dimension",Item="City"]}[Data]
+				in
+				    Dimension_City
+

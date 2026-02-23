@@ -1,0 +1,39 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "3c0e1892571aef9c4a85",
+  "position": {
+    "x": 389.05500705218617,
+    "y": 30.691114245416077,
+    "z": 2,
+    "height": 132.69393511988716,
+    "width": 287.9548660084626
+  },
+  "visual": {
+    "visualType": "card",
+    "autoSelectVisualType": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Schema": "extension",
+                      "Entity": "Dimension City"
+                    }
+                  },
+                  "Property": "Sum"
+                }
+              },
+              "queryRef": "Dimension City.Sum",
+              "nativeQueryRef": "Sum"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

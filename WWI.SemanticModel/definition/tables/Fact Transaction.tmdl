@@ -1,0 +1,179 @@
+table 'Fact Transaction'
+	lineageTag: 48060502-967d-4b2b-81a8-98b4df25f833
+
+	column 'Transaction Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 64cad6c1-341e-4d89-a217-d890d66ff7f1
+		summarizeBy: count
+		sourceColumn: Transaction Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Key'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d6f5777d-33d7-48d6-9c2b-8ab3207ac994
+		summarizeBy: none
+		sourceColumn: Date Key
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Customer Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: c871e817-b4e1-466c-a096-56af379e4825
+		summarizeBy: count
+		sourceColumn: Customer Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bill To Customer Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8df69286-38b4-476d-a2ba-62a5568317a8
+		summarizeBy: none
+		sourceColumn: Bill To Customer Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Supplier Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8d67d2e0-09aa-4be4-b10d-a6e9c0bbad58
+		summarizeBy: none
+		sourceColumn: Supplier Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Type Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: c0e8ddb6-56b4-4e4a-9667-ae0bcd709c9b
+		summarizeBy: none
+		sourceColumn: Transaction Type Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Method Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1211038a-7c6a-475d-9919-aafb46eeecc4
+		summarizeBy: none
+		sourceColumn: Payment Method Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Customer Transaction ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e2f114d-1fc5-4d76-b9b4-9c4c85ca31b7
+		summarizeBy: count
+		sourceColumn: WWI Customer Transaction ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Supplier Transaction ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: ccc46242-683e-4ddc-9495-3e2afd06c7f3
+		summarizeBy: count
+		sourceColumn: WWI Supplier Transaction ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Invoice ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 38045378-e20e-407c-ae59-2f69408e5666
+		summarizeBy: count
+		sourceColumn: WWI Invoice ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Purchase Order ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 07cc4ada-e507-4e85-9737-380072658c70
+		summarizeBy: count
+		sourceColumn: WWI Purchase Order ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Supplier Invoice Number'
+		dataType: string
+		lineageTag: b6fd01e5-5379-4382-a8e0-021bf61b3f1d
+		summarizeBy: none
+		sourceColumn: Supplier Invoice Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Excluding Tax'
+		dataType: double
+		lineageTag: 004ba1b5-0dcb-4834-bc45-d4f3bcd49779
+		summarizeBy: sum
+		sourceColumn: Total Excluding Tax
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Tax Amount'
+		dataType: double
+		lineageTag: 18613651-0bcc-4dc7-b875-d3146b31012c
+		summarizeBy: sum
+		sourceColumn: Tax Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Including Tax'
+		dataType: double
+		lineageTag: ebf72992-f3a1-4177-a9ff-32dd197f36a1
+		summarizeBy: sum
+		sourceColumn: Total Including Tax
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Outstanding Balance'
+		dataType: double
+		lineageTag: a34cf890-187f-4f43-ae87-442a52234329
+		summarizeBy: sum
+		sourceColumn: Outstanding Balance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Is Finalized'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f686cb21-e831-4b0f-a180-2b08c5d39391
+		summarizeBy: none
+		sourceColumn: Is Finalized
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lineage Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: ed76a122-c8c6-4f15-bebe-56e65d784f00
+		summarizeBy: count
+		sourceColumn: Lineage Key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact Transaction' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-HL02RKLV\SQLEXPRESS01", "WideWorldImportersDW"),
+				    Fact_Transaction = Source{[Schema="Fact",Item="Transaction"]}[Data]
+				in
+				    Fact_Transaction
+

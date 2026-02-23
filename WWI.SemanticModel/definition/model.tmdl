@@ -1,0 +1,102 @@
+model Model
+	culture: en-GB
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-GB
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Dimension City","Dimension Customer","Dimension Date","Dimension Employee","Dimension Payment Method","Dimension Stock Item","Dimension Supplier","Dimension Transaction Type","Fact Movement","Fact Order","Fact Purchase","Fact Sale","Fact Stock Holding","Fact Transaction","Integration City_Staging","Integration Customer_Staging","Integration Employee_Staging","Integration ETL Cutoff","Integration Lineage","Integration Movement_Staging","Integration PaymentMethod_Staging","Integration Order_Staging","Integration Purchase_Staging","Integration Sale_Staging","Integration StockHolding_Staging","Integration StockItem_Staging","Integration Supplier_Staging","Integration Transaction_Staging","Integration TransactionType_Staging","Integration GenerateDateDimensionColumns"]
+
+annotation PBI_ProTooling = ["WebModelingEdit","DaxQueryView_Desktop"]
+
+ref table 'Dimension City'
+ref table DateTableTemplate_d2da9cea-6d40-4ee8-b72a-138bace24cbb
+ref table LocalDateTable_84c8a99c-a988-4dbf-ba25-3ff807039542
+ref table LocalDateTable_14a700ee-cca9-4978-b81f-a3668fca1715
+ref table 'Dimension Customer'
+ref table LocalDateTable_9da1aead-5e73-4990-bc92-88a90468204c
+ref table LocalDateTable_283a0177-bb88-4340-a0eb-34c5d682db22
+ref table 'Dimension Date'
+ref table LocalDateTable_4b9b452a-a97c-4d4f-bc9e-b8e01eb37c46
+ref table 'Dimension Employee'
+ref table LocalDateTable_274ad19e-ec39-4795-9ba4-23f3d71a8499
+ref table LocalDateTable_19046b1a-9a11-4e59-8c26-a9f1cebb7f4a
+ref table 'Dimension Payment Method'
+ref table LocalDateTable_1b5b4e7c-2cd1-4026-8045-97c8595966a7
+ref table LocalDateTable_8f2b4b4d-0510-4673-8cfa-b91182a96ea4
+ref table 'Dimension Stock Item'
+ref table LocalDateTable_7f9fbb21-2eb5-4f28-8a34-2f9cd7c065ea
+ref table LocalDateTable_1050c6f1-0720-4db9-8371-1ecc3161b5db
+ref table 'Dimension Supplier'
+ref table LocalDateTable_a9d41693-6457-4c89-9e2c-77a756fa1b54
+ref table LocalDateTable_77acd13c-a150-4793-952f-c89213dfaf4e
+ref table 'Dimension Transaction Type'
+ref table LocalDateTable_669e85b8-b3d8-4841-856c-0ed723478d94
+ref table LocalDateTable_7b1ab191-4bff-4adf-bc28-1a47158ed014
+ref table 'Fact Movement'
+ref table 'Fact Order'
+ref table 'Fact Purchase'
+ref table 'Fact Sale'
+ref table 'Fact Stock Holding'
+ref table 'Fact Transaction'
+ref table 'Integration City_Staging'
+ref table LocalDateTable_ff7eb434-4d45-430d-95ec-3117bb85d031
+ref table LocalDateTable_3c9358a2-7a35-4a6f-80c7-8eb04e96357a
+ref table 'Integration Customer_Staging'
+ref table LocalDateTable_4ea752f9-373b-4b46-a047-0e50ce8c97f0
+ref table LocalDateTable_fc2233ba-e722-42b2-9faf-95702ca35cf4
+ref table 'Integration Employee_Staging'
+ref table LocalDateTable_77d5d89f-e11e-4fa5-9096-a08e3ae1ce8a
+ref table LocalDateTable_e97fa29e-5db1-4780-8c89-ca5021ab2c46
+ref table 'Integration ETL Cutoff'
+ref table LocalDateTable_bd73b3d4-ce42-48f4-887f-c653e7b0d042
+ref table 'Integration Lineage'
+ref table LocalDateTable_4586e772-88dc-45ee-9b70-49c338c3bc71
+ref table LocalDateTable_564ef0cb-02db-4d64-8558-90f51a8de155
+ref table LocalDateTable_8856ceed-2352-4807-b2a7-6dd88974a034
+ref table 'Integration Movement_Staging'
+ref table LocalDateTable_d161de60-4fc4-40e3-90a0-2c264dcb73c0
+ref table LocalDateTable_a43c9b22-dfc6-409d-9873-2cdad1cb1701
+ref table 'Integration PaymentMethod_Staging'
+ref table LocalDateTable_9b69e915-e9e4-4e06-a517-485cc065aa6a
+ref table LocalDateTable_dc9ff59c-a63c-4f6b-a390-201656e5da6b
+ref table 'Integration Order_Staging'
+ref table LocalDateTable_26cecb70-e2ab-4c42-89b5-da9fb80b1610
+ref table LocalDateTable_44ecbb48-4d8a-4e79-b09d-2e25ebc89417
+ref table LocalDateTable_05bfcf79-1ae9-4f17-b748-8659da23b191
+ref table 'Integration Purchase_Staging'
+ref table LocalDateTable_dcb6ceda-4173-4a36-8dfb-1fadd1281462
+ref table LocalDateTable_fd4b78be-85c8-4de2-8ef6-06d000cda5c3
+ref table 'Integration Sale_Staging'
+ref table LocalDateTable_98560649-e7f7-475a-8e81-981472896f4c
+ref table LocalDateTable_50c1e3d5-e2fe-4996-b235-386b2a70e577
+ref table LocalDateTable_78fdb54b-a54b-4240-9bb1-62d7c4e21c7e
+ref table 'Integration StockHolding_Staging'
+ref table 'Integration StockItem_Staging'
+ref table LocalDateTable_b0b494d3-5f0f-4b00-8f58-051cd3d9c6ed
+ref table LocalDateTable_9be384b4-bb8e-481c-aa90-e2fea1d7c188
+ref table 'Integration Supplier_Staging'
+ref table LocalDateTable_93820d30-55e2-4e4c-aa4d-6699fc009005
+ref table LocalDateTable_c246b161-36d6-44b1-ae11-0bb3b3585b87
+ref table 'Integration Transaction_Staging'
+ref table LocalDateTable_e580a81b-6e93-4550-945e-adeefc3b12e1
+ref table LocalDateTable_6e934832-e776-4be6-981e-b58c961a5a1b
+ref table 'Integration TransactionType_Staging'
+ref table LocalDateTable_1c6b6442-73ae-4fd5-a3f4-6457577bc8d5
+ref table LocalDateTable_cf8127db-d037-49d5-bb5d-597460d4e53b
+ref table 'Integration GenerateDateDimensionColumns'
+ref table LocalDateTable_b0b3dbb9-756d-4208-b1a2-4622dc365dea
+ref table 1_Medidas
+ref table Tabela
+ref table 'Tabela 2'
+ref table Security_DimensionCustomer
+
+ref role Estatico
+ref role RLS_JOAQUIM
+ref role Mario_RS
+
+ref cultureInfo en-GB
+

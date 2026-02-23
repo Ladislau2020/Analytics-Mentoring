@@ -1,0 +1,219 @@
+table 'Dimension Stock Item'
+	lineageTag: 135d71c1-81e3-4874-9ae9-8d2e84f68735
+	sourceLineageTag: 6075d39c-1806-49b3-bc6d-d7d444038e3c
+
+	column 'Stock Item Key'
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		lineageTag: cb828636-f9e4-492e-90b9-5be904bb3e2b
+		sourceLineageTag: 73570633-931f-45ac-a96d-f1d9c1b12f52
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Stock Item Key
+
+		annotation SummarizationSetBy = User
+
+	column 'WWI Stock Item ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: cccae9e8-fc75-463d-b01d-22ac78e2682d
+		sourceLineageTag: a4cefb0e-9791-4eda-baff-0de4d7e9b440
+		dataCategory: Uncategorized
+		summarizeBy: count
+		sourceColumn: WWI Stock Item ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Stock Item'
+		dataType: string
+		lineageTag: 853ec5e5-1928-47d5-920e-476f65141a73
+		sourceLineageTag: 5fe880e6-29a0-44c0-b563-27ccd9bf2e36
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Stock Item
+
+		annotation SummarizationSetBy = User
+
+	column Color
+		dataType: string
+		lineageTag: 054739e1-946f-491e-a6cb-c91947a21f66
+		sourceLineageTag: e56a24c2-cf38-41bf-9758-f75df2390a6a
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Color
+
+		annotation SummarizationSetBy = User
+
+	column 'Selling Package'
+		dataType: string
+		lineageTag: b414375f-add5-4174-a556-d2a4e09f3e6e
+		sourceLineageTag: 70ca4b88-dcac-4684-af5c-e97ccf192395
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Selling Package
+
+		annotation SummarizationSetBy = User
+
+	column 'Buying Package'
+		dataType: string
+		lineageTag: 992a091e-f162-41ca-8bf5-b31644fdb834
+		sourceLineageTag: 56628279-aef8-416f-ae5f-5d40e005dea8
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Buying Package
+
+		annotation SummarizationSetBy = User
+
+	column Brand
+		dataType: string
+		lineageTag: c872d91d-0d10-41f9-a71a-452ad80f93e1
+		sourceLineageTag: ab277cc5-346c-4037-8984-389f0469b978
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = User
+
+	column Size
+		dataType: string
+		lineageTag: 39734616-4a5d-4670-89c5-d1f3e4043325
+		sourceLineageTag: 11b26146-8773-479e-b847-7b6c752fd589
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Size
+
+		annotation SummarizationSetBy = User
+
+	column 'Lead Time Days'
+		dataType: int64
+		formatString: 0
+		lineageTag: e13ff317-e0ea-44b9-a543-542919b00a1c
+		sourceLineageTag: 6f817e0e-ea8c-4d28-8164-00c967d01b43
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Lead Time Days
+
+		annotation SummarizationSetBy = User
+
+	column 'Quantity Per Outer'
+		dataType: int64
+		formatString: 0
+		lineageTag: e2b47ccf-3429-42a1-947c-fdf5fe576b8f
+		sourceLineageTag: 8fd6b9ca-4490-47a1-89c6-a85fd5ab5140
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Quantity Per Outer
+
+		annotation SummarizationSetBy = User
+
+	column 'Is Chiller Stock'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 638b47f7-ffd2-40a0-812a-e5e2d8cad6ce
+		sourceLineageTag: 64f7fa59-5564-4aa1-98e1-b9fc9e4587a0
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Is Chiller Stock
+
+		annotation SummarizationSetBy = User
+
+	column Barcode
+		dataType: string
+		lineageTag: 686fd10d-2064-43c0-a580-e06d97de036e
+		sourceLineageTag: 3ef1adeb-77d1-4a5b-bad8-b6444278379e
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Barcode
+
+		annotation SummarizationSetBy = User
+
+	column 'Tax Rate'
+		dataType: double
+		lineageTag: 74f88523-f2f0-4cc3-88af-6b74c10f027d
+		sourceLineageTag: 56443a2c-bbdb-4c21-95e9-f1b626803238
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Tax Rate
+
+		annotation SummarizationSetBy = User
+
+	column 'Unit Price'
+		dataType: double
+		lineageTag: 015e3ace-5794-4148-9522-bc5e6f0cb663
+		sourceLineageTag: 3a606f98-76a4-4852-942b-d7b4133f4596
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Unit Price
+
+		annotation SummarizationSetBy = User
+
+	column 'Recommended Retail Price'
+		dataType: double
+		lineageTag: c2c9154b-326c-417f-9844-2a5e0807edb2
+		sourceLineageTag: 7dffaf21-dd93-4437-ac8f-27b8b8069783
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Recommended Retail Price
+
+		annotation SummarizationSetBy = User
+
+	column 'Typical Weight Per Unit'
+		dataType: double
+		lineageTag: 13f70692-566a-4c6a-8192-3cb1ca9177b7
+		sourceLineageTag: e08c93a3-b565-40ae-b344-40d1d7ea2c82
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Typical Weight Per Unit
+
+		annotation SummarizationSetBy = User
+
+	column 'Valid From'
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 9c91891b-26f4-47ae-b2e0-48334f99558a
+		sourceLineageTag: 636b6f8c-5965-4e56-9f61-92c7f5e862d8
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Valid From
+
+		variation Variação
+			isDefault
+			relationship: 27379017-9208-4bbf-b32d-54f3d4220964
+			defaultHierarchy: LocalDateTable_7f9fbb21-2eb5-4f28-8a34-2f9cd7c065ea.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Valid To'
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 66c8547b-4abc-4358-ae1a-3be769bc5943
+		sourceLineageTag: ff8d6f78-31b8-4c33-904f-f1acb4d697dc
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Valid To
+
+		variation Variação
+			isDefault
+			relationship: 71e2db1c-56dc-4ec2-9761-814f9574433e
+			defaultHierarchy: LocalDateTable_1050c6f1-0720-4db9-8371-1ecc3161b5db.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Lineage Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: f8197bba-d3bc-4d74-a3d3-0fa5e0dff6a2
+		sourceLineageTag: a1d16e35-6d46-460a-bc20-80edb90a7b66
+		dataCategory: Uncategorized
+		summarizeBy: count
+		sourceColumn: Lineage Key
+
+		annotation SummarizationSetBy = User
+
+	partition 'Dimension Stock Item' = entity
+		mode: directQuery
+		source
+			entityName: Dimension Stock Item
+			expressionSource: 'DirectQuery para AS - WWI'
+

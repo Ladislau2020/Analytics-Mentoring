@@ -1,0 +1,68 @@
+table 'Integration TransactionType_Staging'
+	lineageTag: f15c3433-d4d5-4009-b3da-6d3eaef0f608
+
+	column 'Transaction Type Staging Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 84faf7e4-34f5-4bcf-8f55-a425f3cc609e
+		summarizeBy: count
+		sourceColumn: Transaction Type Staging Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Transaction Type ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: c44a3da0-6ae9-40c0-b2cb-a68764719d2a
+		summarizeBy: count
+		sourceColumn: WWI Transaction Type ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Type'
+		dataType: string
+		lineageTag: 231ddd27-39fa-4a03-ac72-1ae618e59a53
+		summarizeBy: none
+		sourceColumn: Transaction Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valid From'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9e195bf2-bba1-42b8-bca6-9b402ed06cc0
+		summarizeBy: none
+		sourceColumn: Valid From
+
+		variation Variation
+			isDefault
+			relationship: 4c031bb5-25dd-4f73-acec-04fa66183580
+			defaultHierarchy: LocalDateTable_1c6b6442-73ae-4fd5-a3f4-6457577bc8d5.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valid To'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3cf399f3-a354-4f73-a53f-d8df4240987c
+		summarizeBy: none
+		sourceColumn: Valid To
+
+		variation Variation
+			isDefault
+			relationship: 1de0d393-71cc-4e11-8cd5-b1caa93e639a
+			defaultHierarchy: LocalDateTable_cf8127db-d037-49d5-bb5d-597460d4e53b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Integration TransactionType_Staging' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-HL02RKLV\SQLEXPRESS01", "WideWorldImportersDW"),
+				    Integration_TransactionType_Staging = Source{[Schema="Integration",Item="TransactionType_Staging"]}[Data]
+				in
+				    Integration_TransactionType_Staging
+
+	annotation PBI_ResultType = Table
+

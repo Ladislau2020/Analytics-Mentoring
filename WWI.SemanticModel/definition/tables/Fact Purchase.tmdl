@@ -1,0 +1,112 @@
+table 'Fact Purchase'
+	lineageTag: daa952b6-e1a3-412e-b788-52856822c623
+
+	column 'Purchase Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: f15baa4f-604e-407d-983a-a8b7ccae871f
+		summarizeBy: count
+		sourceColumn: Purchase Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Key'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d040cca5-f054-4b85-a746-e0f725dbcdf5
+		summarizeBy: none
+		sourceColumn: Date Key
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Supplier Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 407ea704-d5c2-4c31-bc52-c4fcdf3bbfdb
+		summarizeBy: none
+		sourceColumn: Supplier Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stock Item Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: c785bb9f-479b-4bf4-b7ee-330138ea183b
+		summarizeBy: none
+		sourceColumn: Stock Item Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Purchase Order ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b77178d-04c8-4117-8164-e211df076594
+		summarizeBy: count
+		sourceColumn: WWI Purchase Order ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ordered Outers'
+		dataType: int64
+		formatString: 0
+		lineageTag: d07b53f2-86d4-4c55-93b2-8c04964c08cd
+		summarizeBy: sum
+		sourceColumn: Ordered Outers
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ordered Quantity'
+		dataType: int64
+		formatString: 0
+		lineageTag: a8f67e32-2dcb-4089-9b9d-f781d1d8fc35
+		summarizeBy: sum
+		sourceColumn: Ordered Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Received Outers'
+		dataType: int64
+		formatString: 0
+		lineageTag: f5f5b149-9fc0-4944-b831-e640c5732fef
+		summarizeBy: sum
+		sourceColumn: Received Outers
+
+		annotation SummarizationSetBy = Automatic
+
+	column Package
+		dataType: string
+		lineageTag: 1eb9328e-1e0f-43a3-871f-701b9d314738
+		summarizeBy: none
+		sourceColumn: Package
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Order Finalized'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 819fa79e-6a22-4c76-999a-9cd03f858c5f
+		summarizeBy: none
+		sourceColumn: Is Order Finalized
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lineage Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 133b7baf-08d0-41c2-b52c-f107361e1bd5
+		summarizeBy: count
+		sourceColumn: Lineage Key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact Purchase' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-HL02RKLV\SQLEXPRESS01", "WideWorldImportersDW"),
+				    Fact_Purchase = Source{[Schema="Fact",Item="Purchase"]}[Data]
+				in
+				    Fact_Purchase
+

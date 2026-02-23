@@ -1,0 +1,75 @@
+table 'Dimension Payment Method'
+	lineageTag: a2406cd0-ab67-48f2-8305-2f7f0943e82b
+
+	column 'Payment Method Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c21cdac-800b-4141-9470-9a50a088def6
+		summarizeBy: none
+		sourceColumn: Payment Method Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Payment Method ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7fe536bc-ee41-4031-b3be-64fad939e3e0
+		summarizeBy: count
+		sourceColumn: WWI Payment Method ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Method'
+		dataType: string
+		lineageTag: 0aaf19db-d4b9-4b1d-a621-9dc3ec803f57
+		summarizeBy: none
+		sourceColumn: Payment Method
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valid From'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3c07e851-2773-41f2-97b0-ff80e529ed88
+		summarizeBy: none
+		sourceColumn: Valid From
+
+		variation Variation
+			isDefault
+			relationship: 01a6b1df-dec4-471c-b1d9-bb59d6b092b9
+			defaultHierarchy: LocalDateTable_1b5b4e7c-2cd1-4026-8045-97c8595966a7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valid To'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 88d69586-7d40-4d77-959b-e369ec5092f0
+		summarizeBy: none
+		sourceColumn: Valid To
+
+		variation Variation
+			isDefault
+			relationship: 132677dc-364e-44dc-b850-f72ca53b1ff0
+			defaultHierarchy: LocalDateTable_8f2b4b4d-0510-4673-8cfa-b91182a96ea4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lineage Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: d3176d8d-56a7-46cd-843f-3e3f41d28d8d
+		summarizeBy: count
+		sourceColumn: Lineage Key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dimension Payment Method' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-HL02RKLV\SQLEXPRESS01", "WideWorldImportersDW"),
+				    #"Dimension_Payment Method" = Source{[Schema="Dimension",Item="Payment Method"]}[Data]
+				in
+				    #"Dimension_Payment Method"
+

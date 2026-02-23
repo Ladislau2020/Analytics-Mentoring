@@ -1,0 +1,108 @@
+table 'Integration Customer_Staging'
+	lineageTag: 05a26cc6-0b83-43a6-ae52-10b0059859d1
+
+	column 'Customer Staging Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 10fea151-19d8-4b46-a18e-6ef01e238904
+		summarizeBy: count
+		sourceColumn: Customer Staging Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Customer ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 581ca07c-6808-448e-bcf7-e821f5c3914f
+		summarizeBy: count
+		sourceColumn: WWI Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer
+		dataType: string
+		lineageTag: 50fe3053-222a-4692-8db4-35ed0d1f1fc6
+		summarizeBy: none
+		sourceColumn: Customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bill To Customer'
+		dataType: string
+		lineageTag: 1ce76ba2-cbfa-4781-9f5c-3357f4950d18
+		summarizeBy: none
+		sourceColumn: Bill To Customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 6e301039-75ed-4d1f-a6c8-2adcaa37d841
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Buying Group'
+		dataType: string
+		lineageTag: cc29b814-b22b-49cc-a343-a9c07982839d
+		summarizeBy: none
+		sourceColumn: Buying Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Primary Contact'
+		dataType: string
+		lineageTag: f587e6f6-58c4-4e18-8570-a2f690042fad
+		summarizeBy: none
+		sourceColumn: Primary Contact
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Postal Code'
+		dataType: string
+		lineageTag: e507a81e-a4a2-4fc5-bd75-26549d60115f
+		summarizeBy: none
+		sourceColumn: Postal Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valid From'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 3a55dcc3-b84a-4bb8-b2bd-8e26d853ded6
+		summarizeBy: none
+		sourceColumn: Valid From
+
+		variation Variation
+			isDefault
+			relationship: c9ac24f6-cd9a-4210-af41-fdb1e384c65f
+			defaultHierarchy: LocalDateTable_4ea752f9-373b-4b46-a047-0e50ce8c97f0.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valid To'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f6f8dd6c-e739-4ef3-9aa2-2451b60f52e6
+		summarizeBy: none
+		sourceColumn: Valid To
+
+		variation Variation
+			isDefault
+			relationship: b6c38cd6-65d6-48bf-979c-de6ea9944ab9
+			defaultHierarchy: LocalDateTable_fc2233ba-e722-42b2-9faf-95702ca35cf4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Integration Customer_Staging' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-HL02RKLV\SQLEXPRESS01", "WideWorldImportersDW"),
+				    Integration_Customer_Staging = Source{[Schema="Integration",Item="Customer_Staging"]}[Data]
+				in
+				    Integration_Customer_Staging
+
+	annotation PBI_ResultType = Table
+

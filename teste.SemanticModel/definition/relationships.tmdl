@@ -1,0 +1,36 @@
+relationship c642df7b-0ee7-4e9b-b7d3-79ff51963288
+	fromColumn: 'Dimension Customer'.'Valid From'
+	toColumn: LocalDateTable_9da1aead-5e73-4990-bc92-88a90468204c.Date
+
+relationship e2f2e42e-38f8-4da3-95a2-d0e2ec8160aa
+	fromColumn: 'Dimension Customer'.'Valid To'
+	toColumn: LocalDateTable_283a0177-bb88-4340-a0eb-34c5d682db22.Date
+
+relationship 2d364ce3-2d5e-40d5-962a-f6ff1ddc1b98
+	fromColumn: 'Dimension Date'.Date
+	toColumn: LocalDateTable_4b9b452a-a97c-4d4f-bc9e-b8e01eb37c46.Date
+
+relationship cdb3f5ea-7717-47cc-9984-32578b9b1f9e
+	fromColumn: 'Dimension Employee'.'Valid From'
+	toColumn: LocalDateTable_274ad19e-ec39-4795-9ba4-23f3d71a8499.Date
+
+relationship 30b25410-9c70-44fd-80ea-7f5d2f78b8e9
+	fromColumn: 'Dimension Employee'.'Valid To'
+	toColumn: LocalDateTable_19046b1a-9a11-4e59-8c26-a9f1cebb7f4a.Date
+
+relationship d475fcd6-ce91-49e1-97a8-58c63a04fdc1
+	fromColumn: 'Dimension Payment Method'.'Valid From'
+	toColumn: LocalDateTable_1b5b4e7c-2cd1-4026-8045-97c8595966a7.Date
+
+relationship 4caa2f46-13f8-45bb-a9f8-2e46f1355001
+	fromColumn: 'Dimension Payment Method'.'Valid To'
+	toColumn: LocalDateTable_8f2b4b4d-0510-4673-8cfa-b91182a96ea4.Date
+
+relationship 27379017-9208-4bbf-b32d-54f3d4220964
+	fromColumn: 'Dimension Stock Item'.'Valid From'
+	toColumn: LocalDateTable_7f9fbb21-2eb5-4f28-8a34-2f9cd7c065ea.Date
+
+relationship 71e2db1c-56dc-4ec2-9761-814f9574433e
+	fromColumn: 'Dimension Stock Item'.'Valid To'
+	toColumn: LocalDateTable_1050c6f1-0720-4db9-8371-1ecc3161b5db.Date
+

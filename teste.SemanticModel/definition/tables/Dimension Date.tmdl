@@ -1,0 +1,163 @@
+table 'Dimension Date'
+	lineageTag: f68bc93a-9d30-4f77-a9af-9b97d77a401c
+	sourceLineageTag: 547b6c07-0189-4300-ba86-62825193fb0a
+
+	column Date
+		dataType: dateTime
+		isNullable: false
+		formatString: Long Date
+		lineageTag: fad8418b-3aec-4f9b-b513-703a12aee589
+		sourceLineageTag: d88777b0-e92f-4928-af39-7534b13ffd82
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variação
+			isDefault
+			relationship: 2d364ce3-2d5e-40d5-962a-f6ff1ddc1b98
+			defaultHierarchy: LocalDateTable_4b9b452a-a97c-4d4f-bc9e-b8e01eb37c46.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Day Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2c3e343e-0d6d-482a-870f-8b390f8436f4
+		sourceLineageTag: 9b2cc297-b5a6-452e-b815-4c29b0654523
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Day Number
+
+		annotation SummarizationSetBy = User
+
+	column Day
+		dataType: string
+		lineageTag: 8b3710cf-66ac-4e8c-8338-7be43d1a362f
+		sourceLineageTag: 6d3fc631-6d92-418b-b1d4-b28bd2596952
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = User
+
+	column Month
+		dataType: string
+		lineageTag: ac8c03f7-0db0-4750-8cf7-4a34074ad1b6
+		sourceLineageTag: c4e8a942-7356-46e0-8364-e937829a8cb5
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = User
+
+	column 'Short Month'
+		dataType: string
+		lineageTag: 9b239f81-c4e6-4618-849c-3599c637f38c
+		sourceLineageTag: b817e550-0de8-4d6b-8696-812dea41c251
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Short Month
+
+		annotation SummarizationSetBy = User
+
+	column 'Calendar Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8bac0091-3844-4a54-8528-7d2e1501dd3a
+		sourceLineageTag: 16e5da6b-c8be-4429-9f2b-ab29b4dad411
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Calendar Month Number
+
+		annotation SummarizationSetBy = User
+
+	column 'Calendar Month Label'
+		dataType: string
+		lineageTag: ed0c22ac-cef3-40e6-ad72-4d6a82f08028
+		sourceLineageTag: b3351a17-2705-4cc0-9640-0581d929fd26
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Calendar Month Label
+
+		annotation SummarizationSetBy = User
+
+	column 'Calendar Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 481d3bc4-98f2-4ed6-9f72-d129cfd8dac7
+		sourceLineageTag: 2a299d16-afaf-4113-a967-76131eaf687a
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Calendar Year
+
+		annotation SummarizationSetBy = User
+
+	column 'Calendar Year Label'
+		dataType: string
+		lineageTag: f3e17284-8384-4ce5-965a-84f8ad537036
+		sourceLineageTag: 1cbdd75b-07c2-46ea-bb65-8dc56dce8ee3
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Calendar Year Label
+
+		annotation SummarizationSetBy = User
+
+	column 'Fiscal Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 828030c9-0764-49be-95d1-a870f47355ee
+		sourceLineageTag: f15dc59e-65b3-48b9-8b1d-ae3fd22d3372
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Fiscal Month Number
+
+		annotation SummarizationSetBy = User
+
+	column 'Fiscal Month Label'
+		dataType: string
+		lineageTag: b26e7365-097d-4878-a1a5-c300e9801035
+		sourceLineageTag: 855f499c-ee05-4115-a177-339452ffe6d7
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Fiscal Month Label
+
+		annotation SummarizationSetBy = User
+
+	column 'Fiscal Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 81a1e014-cb91-406a-84b9-47801007730d
+		sourceLineageTag: 2592b679-2bed-4080-88de-c2fdec83ac1d
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: Fiscal Year
+
+		annotation SummarizationSetBy = User
+
+	column 'Fiscal Year Label'
+		dataType: string
+		lineageTag: e3e05a8f-1353-4c85-8cd6-e5d4ebc5d6c3
+		sourceLineageTag: 6e897e9a-6da7-44bb-8e66-fe9e08f734e3
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Fiscal Year Label
+
+		annotation SummarizationSetBy = User
+
+	column 'ISO Week Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: fb6ed85f-f7c2-42f6-8406-7d135ea34ce9
+		sourceLineageTag: 96f3524b-978b-461b-b83b-48e2cab16c81
+		dataCategory: Uncategorized
+		summarizeBy: sum
+		sourceColumn: ISO Week Number
+
+		annotation SummarizationSetBy = User
+
+	partition 'Dimension Date' = entity
+		mode: directQuery
+		source
+			entityName: Dimension Date
+			expressionSource: 'DirectQuery para AS - WWI'
+

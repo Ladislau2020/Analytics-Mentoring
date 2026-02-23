@@ -1,0 +1,134 @@
+table 'Dimension Supplier'
+	lineageTag: eaea8d28-f276-4031-abe2-dc186149305f
+
+	measure 'Total suppliers' = COUNT('Dimension Supplier'[Supplier Key])
+		formatString: 0
+		lineageTag: e848b2d2-1e59-4488-a2f5-4661f260a159
+
+	measure 'AVG Payment Days' = AVERAGE('Dimension Supplier'[Payment Days])
+		lineageTag: e42ef889-f826-44b2-b4f7-74f19a35d186
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Active Suppliers' =
+			
+			CALCULATE(
+			    [Total suppliers],
+			    YEAR('Dimension Supplier'[Valid To]) = 9999
+			)
+		formatString: 0
+		lineageTag: b8b718f2-5870-476a-a390-1ff08183419c
+
+	column 'Supplier Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: fbc376e7-cff5-46c1-8e3d-53beeae4f67b
+		summarizeBy: none
+		sourceColumn: Supplier Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Supplier ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: d347f05a-3e0a-4791-b63c-695b425eaa0c
+		summarizeBy: count
+		sourceColumn: WWI Supplier ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Supplier
+		dataType: string
+		lineageTag: ce5997b5-c741-42bf-adad-f8e74735986f
+		summarizeBy: none
+		sourceColumn: Supplier
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 0aceff14-314b-4fde-a2fd-2dc99016ee49
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Primary Contact'
+		dataType: string
+		lineageTag: 97e94879-6335-4afe-91f8-4db7e612a002
+		summarizeBy: none
+		sourceColumn: Primary Contact
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Supplier Reference'
+		dataType: string
+		lineageTag: f4310464-f562-4e03-a810-d44aa21125a9
+		summarizeBy: none
+		sourceColumn: Supplier Reference
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Days'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9291eac4-8fa8-4aa2-9cf4-5a0ab068a626
+		summarizeBy: sum
+		sourceColumn: Payment Days
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Postal Code'
+		dataType: string
+		lineageTag: e968a372-8e11-467c-9694-cd3dc8286774
+		summarizeBy: none
+		sourceColumn: Postal Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valid From'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c80493a0-e750-42e8-9a52-826d9c7bb7a6
+		summarizeBy: none
+		sourceColumn: Valid From
+
+		variation Variation
+			isDefault
+			relationship: b6d9fcb4-15ec-4eea-8059-81fa06202a5f
+			defaultHierarchy: LocalDateTable_a9d41693-6457-4c89-9e2c-77a756fa1b54.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valid To'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 27a31a18-e9bd-42b6-9ee3-e5ebae7cff88
+		summarizeBy: none
+		sourceColumn: Valid To
+
+		variation Variation
+			isDefault
+			relationship: 283d8031-ff82-4d03-85c3-10a113830e25
+			defaultHierarchy: LocalDateTable_77acd13c-a150-4793-952f-c89213dfaf4e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lineage Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: b9c96730-f053-4f55-83b7-fe2b16aa3950
+		summarizeBy: count
+		sourceColumn: Lineage Key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dimension Supplier' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-HL02RKLV\SQLEXPRESS01", "WideWorldImportersDW"),
+				    Dimension_Supplier = Source{[Schema="Dimension",Item="Supplier"]}[Data]
+				in
+				    Dimension_Supplier
+

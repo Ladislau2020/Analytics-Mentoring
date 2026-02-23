@@ -1,0 +1,109 @@
+table 'Integration Supplier_Staging'
+	lineageTag: 4b0930f1-cdaf-442e-af4e-e4bd7437adaa
+
+	column 'Supplier Staging Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: b4c5e6ec-0b91-40b6-bd54-43f83ac0aa2b
+		summarizeBy: count
+		sourceColumn: Supplier Staging Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Supplier ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 49d96702-a267-442e-8164-50582af874eb
+		summarizeBy: count
+		sourceColumn: WWI Supplier ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Supplier
+		dataType: string
+		lineageTag: 2b32f9cd-9c50-41ca-a6bb-c823a3348eec
+		summarizeBy: none
+		sourceColumn: Supplier
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 161bb353-dd0c-4dc9-9d6a-3ee821dbbeba
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Primary Contact'
+		dataType: string
+		lineageTag: c1121ede-d56a-45f9-a96e-b26aacc4b9d7
+		summarizeBy: none
+		sourceColumn: Primary Contact
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Supplier Reference'
+		dataType: string
+		lineageTag: c16003e4-b957-4888-99f8-beb9329fa15a
+		summarizeBy: none
+		sourceColumn: Supplier Reference
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Days'
+		dataType: int64
+		formatString: 0
+		lineageTag: f5f6a171-4146-4a83-8a30-7260df3fa10f
+		summarizeBy: sum
+		sourceColumn: Payment Days
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Postal Code'
+		dataType: string
+		lineageTag: 559e7e0f-3846-4f72-9ead-abf1d2a84824
+		summarizeBy: none
+		sourceColumn: Postal Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valid From'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c95e81cc-d73d-453f-aada-fd46096638b3
+		summarizeBy: none
+		sourceColumn: Valid From
+
+		variation Variation
+			isDefault
+			relationship: ffa72e0b-1997-46ca-bd74-4e153d938f4d
+			defaultHierarchy: LocalDateTable_93820d30-55e2-4e4c-aa4d-6699fc009005.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valid To'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: acaaff1d-801c-4143-8b91-dc47cff7c19e
+		summarizeBy: none
+		sourceColumn: Valid To
+
+		variation Variation
+			isDefault
+			relationship: c5d07854-8f2e-4429-9e34-6addecb5c7e0
+			defaultHierarchy: LocalDateTable_c246b161-36d6-44b1-ae11-0bb3b3585b87.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Integration Supplier_Staging' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-HL02RKLV\SQLEXPRESS01", "WideWorldImportersDW"),
+				    Integration_Supplier_Staging = Source{[Schema="Integration",Item="Supplier_Staging"]}[Data]
+				in
+				    Integration_Supplier_Staging
+
+	annotation PBI_ResultType = Table
+

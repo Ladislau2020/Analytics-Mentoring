@@ -1,0 +1,138 @@
+table 'Dimension Date'
+	lineageTag: 547b6c07-0189-4300-ba86-62825193fb0a
+
+	column Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d88777b0-e92f-4928-af39-7534b13ffd82
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 960fd6f7-c155-4ded-a757-a96d28b1af33
+			defaultHierarchy: LocalDateTable_4b9b452a-a97c-4d4f-bc9e-b8e01eb37c46.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Day Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9b2cc297-b5a6-452e-b815-4c29b0654523
+		summarizeBy: sum
+		sourceColumn: Day Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: string
+		lineageTag: 6d3fc631-6d92-418b-b1d4-b28bd2596952
+		summarizeBy: none
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: c4e8a942-7356-46e0-8364-e937829a8cb5
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Short Month'
+		dataType: string
+		lineageTag: b817e550-0de8-4d6b-8696-812dea41c251
+		summarizeBy: none
+		sourceColumn: Short Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calendar Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 16e5da6b-c8be-4429-9f2b-ab29b4dad411
+		summarizeBy: sum
+		sourceColumn: Calendar Month Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calendar Month Label'
+		dataType: string
+		lineageTag: b3351a17-2705-4cc0-9640-0581d929fd26
+		summarizeBy: none
+		sourceColumn: Calendar Month Label
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calendar Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a299d16-afaf-4113-a967-76131eaf687a
+		summarizeBy: sum
+		sourceColumn: Calendar Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calendar Year Label'
+		dataType: string
+		lineageTag: 1cbdd75b-07c2-46ea-bb65-8dc56dce8ee3
+		summarizeBy: none
+		sourceColumn: Calendar Year Label
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: f15dc59e-65b3-48b9-8b1d-ae3fd22d3372
+		summarizeBy: sum
+		sourceColumn: Fiscal Month Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Month Label'
+		dataType: string
+		lineageTag: 855f499c-ee05-4115-a177-339452ffe6d7
+		summarizeBy: none
+		sourceColumn: Fiscal Month Label
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2592b679-2bed-4080-88de-c2fdec83ac1d
+		summarizeBy: sum
+		sourceColumn: Fiscal Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Year Label'
+		dataType: string
+		lineageTag: 6e897e9a-6da7-44bb-8e66-fe9e08f734e3
+		summarizeBy: none
+		sourceColumn: Fiscal Year Label
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ISO Week Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 96f3524b-978b-461b-b83b-48e2cab16c81
+		summarizeBy: sum
+		sourceColumn: ISO Week Number
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dimension Date' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-HL02RKLV\SQLEXPRESS01", "WideWorldImportersDW"),
+				    Dimension_Date = Source{[Schema="Dimension",Item="Date"]}[Data]
+				in
+				    Dimension_Date
+

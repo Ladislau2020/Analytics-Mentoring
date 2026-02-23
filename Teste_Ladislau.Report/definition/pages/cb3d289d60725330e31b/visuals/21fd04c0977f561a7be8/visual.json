@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "21fd04c0977f561a7be8",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "height": 129.74281391830561,
+    "width": 211.07413010590017
+  },
+  "visual": {
+    "visualType": "card",
+    "autoSelectVisualType": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dimension Supplier"
+                    }
+                  },
+                  "Property": "Total suppliers"
+                }
+              },
+              "queryRef": "Dimension Supplier.Total suppliers",
+              "nativeQueryRef": "Total suppliers"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dimension Supplier"
+                  }
+                },
+                "Property": "Total suppliers"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "7df34e8f9dc22c4d6ca7",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dimension Supplier"
+              }
+            },
+            "Property": "Total suppliers"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

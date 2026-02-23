@@ -1,0 +1,92 @@
+table 'Dimension Employee'
+	lineageTag: f57b791e-37cb-4324-a287-c440f58b42c9
+
+	column 'Employee Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: f740b7f8-10c1-4e02-8b54-f0a6ce5e2698
+		summarizeBy: none
+		sourceColumn: Employee Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Employee ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: f957c267-0299-412a-9afe-3756d7fde02f
+		summarizeBy: count
+		sourceColumn: WWI Employee ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Employee
+		dataType: string
+		lineageTag: c5f7f9cf-1546-43dc-9e72-56a9853184b5
+		summarizeBy: none
+		sourceColumn: Employee
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Preferred Name'
+		dataType: string
+		lineageTag: 475dea58-e158-40a8-9751-69ef2c217155
+		summarizeBy: none
+		sourceColumn: Preferred Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Salesperson'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: eb9ebb8d-c988-426a-8b80-65bb3d47dfc3
+		summarizeBy: none
+		sourceColumn: Is Salesperson
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valid From'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 79b81666-5db2-456f-888c-501f761642fe
+		summarizeBy: none
+		sourceColumn: Valid From
+
+		variation Variation
+			isDefault
+			relationship: 07466a03-8b1b-45ca-a195-2436bee1995e
+			defaultHierarchy: LocalDateTable_274ad19e-ec39-4795-9ba4-23f3d71a8499.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valid To'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2f1a3f24-2419-4df6-b20c-efdd0a8d77c0
+		summarizeBy: none
+		sourceColumn: Valid To
+
+		variation Variation
+			isDefault
+			relationship: df9398d5-c346-4b64-925b-73d2d01a2d79
+			defaultHierarchy: LocalDateTable_19046b1a-9a11-4e59-8c26-a9f1cebb7f4a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lineage Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ec09363-a678-4c2d-bfb1-ea856b19db7e
+		summarizeBy: count
+		sourceColumn: Lineage Key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dimension Employee' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-HL02RKLV\SQLEXPRESS01", "WideWorldImportersDW"),
+				    Dimension_Employee = Source{[Schema="Dimension",Item="Employee"]}[Data]
+				in
+				    Dimension_Employee
+

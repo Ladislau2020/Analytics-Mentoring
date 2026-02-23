@@ -1,0 +1,238 @@
+table 1_Medidas
+	lineageTag: 369edbf3-d018-48e5-9ccb-00299bfed3b2
+
+	measure Qtd_Vendida = DISTINCTCOUNT('Fact Sale'[Quantity])
+		formatString: 0
+		displayFolder: Joaquim
+		lineageTag: 7401cd03-0001-479f-9c94-e8bd84765c49
+
+	measure Max_ValorPago_Imposto = MAX('Fact Sale'[Tax Amount])
+		displayFolder: Abel
+		lineageTag: ef139f36-fbd0-4d64-a424-29a1a5b7b6e7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Vendas' = SUMX('Fact Sale', 'Fact Sale'[Quantity]*'Fact Sale'[Unit Price])
+		displayFolder: Ladislau
+		lineageTag: 73f7bffe-2f11-4db5-afa6-51059107c139
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Total_Cliente = DISTINCTCOUNT('Fact Sale'[Customer Key])
+		formatString: 0
+		displayFolder: Joaquim
+		lineageTag: 10cac4ed-210b-4657-8b89-0dd95b31aeaf
+
+	measure ClIENTES_ACTIVOS = CALCULATE('Dimension Customer'[Total Customers], YEAR('Dimension Customer'[Valid To]) = 9999)
+		formatString: 0
+		displayFolder: Joaquim
+		lineageTag: dffcce59-1fd4-4196-8e37-75e52e901726
+
+	measure Total_GastoNasTaxas_Imposto = SUM('Fact Sale'[Tax Amount])
+		displayFolder: Mário
+		lineageTag: 11eee621-5050-4e0d-9143-bf05c062ade8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Active Customers Count' = ```
+			CALCULATE(
+			        [Total Customers], 
+			        YEAR('Dimension Customer'[Valid To]) = 9999
+			    )
+			```
+		formatString: 0
+		displayFolder: Joaquim
+		lineageTag: 89c5563c-a864-4ffa-8b8a-45033bdee71b
+
+	measure 'Total Orders' = COUNTROWS('Fact Order')
+		formatString: 0
+		displayFolder: Joaquim
+		lineageTag: d5efb024-6db7-4419-aa65-f7629e790a1c
+
+	measure 'Total Movements' = SUM('Fact Movement'[Quantity])
+		formatString: 0
+		displayFolder: Joaquim
+		lineageTag: 4461f2ec-2d0b-42b1-8c0e-9861e1da17f3
+
+	measure 'Total Transactions' = COUNTROWS('Fact Transaction')
+		formatString: 0
+		displayFolder: Joaquim
+		lineageTag: 89a9d7bc-bdd1-4cc2-8faf-87eca7723145
+
+	measure 'Avg Sales per Customer' = DIVIDE([Total Sales Amount], [Total Customers])
+		displayFolder: Joaquim
+		lineageTag: b7fbd581-80bf-402e-9032-9e35d9923843
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Transaction Value' = DIVIDE([Total Sales Amount], [Total Transactions])
+		displayFolder: Joaquim
+		lineageTag: 4acc1e2c-a2e1-461e-881f-01b9ba2387e7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Items per Order' = DIVIDE(SUM('Fact Sale'[Quantity]), [Total Orders])
+		displayFolder: Joaquim
+		lineageTag: 1acd6256-c8ab-4b8e-ab6c-37a57fd05dae
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Active' = DIVIDE([Active Customers Count], [Total Customers])
+		displayFolder: Joaquim
+		lineageTag: a9facfb9-2b1c-4a89-8e9c-def646dd89f0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Clientes Recorrentes' = ```
+			VAR ClientesComMaisDeUmaCompra = 
+			            COUNTROWS(FILTER('Dimension Customer', [Total Orders] > 1))
+			        RETURN DIVIDE(ClientesComMaisDeUmaCompra, [Total Customers])
+			```
+		displayFolder: Joaquim
+		lineageTag: fa967add-3124-41ad-a05b-bc1e89294443
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Churn Rate' =
+			VAR ClientesPerdidos = CALCULATE([Total Customers], YEAR('Dimension Customer'[Valid To]) < 9999)
+			        RETURN DIVIDE(ClientesPerdidos, [Total Customers])
+		displayFolder: Joaquim
+		lineageTag: 8f861dc9-b437-4741-9573-895501312c95
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Retention Rate' = 1 - [Churn Rate]
+		displayFolder: Joaquim
+		lineageTag: 0c9eae53-7f1d-4e6d-b560-3474a6474adf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'CLV Estimado' = [Avg Sales per Customer] * [Items per Order]
+		displayFolder: Joaquim
+		lineageTag: 87019c53-1636-4762-a21a-8beebcbf0bf6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Taxa Resolução' = DIVIDE([Total Transactions], [Total Orders])
+		displayFolder: Joaquim
+		lineageTag: 537d413f-688b-45d0-9df6-c3f458d04612
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YoY Revenue Growth %' =
+			VAR CurrentYearVal = [Total Sales Amount]
+			        VAR PreviousYearVal = CALCULATE([Total Sales Amount], SAMEPERIODLASTYEAR('Dimension Date'[Date]))
+			        RETURN DIVIDE(CurrentYearVal - PreviousYearVal, PreviousYearVal)
+		displayFolder: Joaquim
+		lineageTag: 8ca4346e-cde1-43af-a90b-f43809d60641
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YoY Orders Growth %' =
+			VAR CurrentYearVal = [Total Orders]
+			        VAR PreviousYearVal = CALCULATE([Total Orders], SAMEPERIODLASTYEAR('Dimension Date'[Date]))
+			        RETURN DIVIDE(CurrentYearVal - PreviousYearVal, PreviousYearVal)
+		displayFolder: Joaquim
+		lineageTag: 36a22921-72cd-4d98-9bc3-c4b68b400e8a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YoY Ticket Médio Growth %' =
+			VAR CurrentYearVal = [Avg Sales per Customer]
+			        VAR PreviousYearVal = CALCULATE([Avg Sales per Customer], SAMEPERIODLASTYEAR('Dimension Date'[Date]))
+			        RETURN DIVIDE(CurrentYearVal - PreviousYearVal, PreviousYearVal)
+		displayFolder: Joaquim
+		lineageTag: a1d5b234-f20f-45fd-80ec-4a3d82b5c933
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YoY Customers Growth %' =
+			VAR CurrentYearVal = [Active Customers Count]
+			        VAR PreviousYearVal = CALCULATE([Active Customers Count], SAMEPERIODLASTYEAR('Dimension Date'[Date]))
+			        RETURN DIVIDE(CurrentYearVal - PreviousYearVal, PreviousYearVal)
+		displayFolder: Joaquim
+		lineageTag: 45ef3659-0c52-44e1-b0b9-735c562a2738
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YoY Repeat Rate Growth pp' =
+			VAR CurrentYearVal = [% Clientes Recorrentes]
+			        VAR PreviousYearVal = CALCULATE([% Clientes Recorrentes], SAMEPERIODLASTYEAR('Dimension Date'[Date]))
+			        RETURN CurrentYearVal - PreviousYearVal
+		displayFolder: Joaquim
+		lineageTag: a5b43934-04eb-4e20-8b9a-8a79600b1eb0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YoY CLV Growth %' =
+			VAR CurrentYearVal = [CLV Estimado]
+			        VAR PreviousYearVal = CALCULATE([CLV Estimado], SAMEPERIODLASTYEAR('Dimension Date'[Date]))
+			        RETURN DIVIDE(CurrentYearVal - PreviousYearVal, PreviousYearVal)
+		displayFolder: Joaquim
+		lineageTag: bffa4ae4-cf45-4c28-adb3-ad185ff4a34d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Qtd_stock = DISTINCTCOUNT('Fact Sale'[Stock Item Key])
+		formatString: 0
+		displayFolder: Mário
+		lineageTag: 9400b274-0aab-4256-84c5-ab3b1d75c3f3
+
+	measure Media_ValorPago_Imposto = AVERAGE('Fact Sale'[Tax Amount])
+		displayFolder: Mário
+		lineageTag: 0fc6b1ad-4d67-43e0-9419-e1031273bbe2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Total_Clientes = DISTINCTCOUNT('Fact Sale'[Customer Key])
+		formatString: 0
+		displayFolder: Mário
+		lineageTag: 77391b24-faa8-41e1-983f-18f392dfb599
+
+	measure Faturamento = SUMX('Fact Sale', 'Fact Sale'[Quantity]*'Fact Sale'[Unit Price])
+		formatString: 0.00
+		displayFolder: Mário
+		lineageTag: 19c5b8e2-c1df-44c4-bc45-951fbf3bfab9
+
+	measure Qtd_Funcionario = DISTINCTCOUNT('Fact Sale'[Salesperson Key])
+		formatString: 0
+		displayFolder: Mário
+		lineageTag: 018de33b-2081-4b51-8915-cc04dfd3f1e5
+
+	measure 'Lucro Total' = SUM('Fact Sale'[Profit])
+		displayFolder: Mário
+		lineageTag: 6eb25bac-1661-44a3-b151-83cea99a45c7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Qtd_Vendas = DISTINCTCOUNT('Fact Sale'[Quantity])
+		formatString: 0
+		displayFolder: Mário
+		lineageTag: 4e1e4f00-f869-4217-8595-1ae96a749cd3
+
+	measure 'Ticket Medio' = DIVIDE([Faturamento],[Qtd_Vendas],0)
+		displayFolder: Mário
+		lineageTag: d4f30179-dccc-49b2-b0c4-1265ad72cc1d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'TOTAL EMPLOYEE' = COUNT('Dimension Employee'[Employee Key])
+		formatString: 0
+		displayFolder: Angelino
+		lineageTag: bddb9945-fb44-4792-9a8a-2803cb1d0907
+
+	column Value
+		formatString: 0
+		lineageTag: 07160c86-beb8-4845-a1b3-44ae35c30bd9
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 1_Medidas = calculated
+		mode: import
+		source = {0}
+
+	annotation PBI_Id = 326249dad34d48179ee74f3565136d0f
+
