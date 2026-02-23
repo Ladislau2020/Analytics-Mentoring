@@ -1,0 +1,271 @@
+table 'Integration Sale_Staging'
+	lineageTag: bc396043-f3a7-4e76-add2-1fd7a1d12a93
+
+	column 'Sale Staging Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2bf86a30-8650-4b44-9a3c-48a77b6e1369
+		summarizeBy: count
+		sourceColumn: Sale Staging Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'City Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 057c41ea-0864-4900-bb02-29ff955b67a5
+		summarizeBy: count
+		sourceColumn: City Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 522c825c-60d8-4b25-8883-3b1e201267f6
+		summarizeBy: count
+		sourceColumn: Customer Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bill To Customer Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 12c8be70-8cda-421a-8c17-adef38e1f03c
+		summarizeBy: count
+		sourceColumn: Bill To Customer Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stock Item Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: fb8a2769-d3c7-4c8e-a18f-e4a812e44e41
+		summarizeBy: count
+		sourceColumn: Stock Item Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Date Key'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f1187696-85e7-41cd-a1c4-dbd8276d2733
+		summarizeBy: none
+		sourceColumn: Invoice Date Key
+
+		variation Variation
+			isDefault
+			relationship: f0193bdf-052d-4ae8-b18e-5ef991871026
+			defaultHierarchy: LocalDateTable_98560649-e7f7-475a-8e81-981472896f4c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Delivery Date Key'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4ad2ca96-a7df-4c63-94b5-6e330a6ded90
+		summarizeBy: none
+		sourceColumn: Delivery Date Key
+
+		variation Variation
+			isDefault
+			relationship: f808a3e4-84e3-4ca5-b169-2c649b6b3a2f
+			defaultHierarchy: LocalDateTable_50c1e3d5-e2fe-4996-b235-386b2a70e577.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Salesperson Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1500ddbc-c805-4266-9dcf-879c156f2890
+		summarizeBy: count
+		sourceColumn: Salesperson Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Invoice ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: b1ef1bb4-6b0c-451c-a6d8-a38d3d07cd2b
+		summarizeBy: count
+		sourceColumn: WWI Invoice ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: bb058805-6851-40bb-b13b-51a65786b109
+		summarizeBy: none
+		sourceColumn: Description
+
+		annotation SummarizationSetBy = Automatic
+
+	column Package
+		dataType: string
+		lineageTag: 63a7e7da-4e15-40fc-8ab6-418ab8c1636f
+		summarizeBy: none
+		sourceColumn: Package
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 1bd3a0c0-78a7-48b0-9499-82badf02e21a
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Unit Price'
+		dataType: double
+		lineageTag: 63bdc16f-1f44-4eba-9fe8-4e42cf826d7a
+		summarizeBy: sum
+		sourceColumn: Unit Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Tax Rate'
+		dataType: double
+		lineageTag: d650621d-4903-4a87-91cc-727aa4075196
+		summarizeBy: sum
+		sourceColumn: Tax Rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Excluding Tax'
+		dataType: double
+		lineageTag: 3a88c179-8b84-4a07-b0ce-7cdcfb557536
+		summarizeBy: sum
+		sourceColumn: Total Excluding Tax
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Tax Amount'
+		dataType: double
+		lineageTag: ac5ce631-faf9-453d-a3a2-2d8feb91ddd5
+		summarizeBy: sum
+		sourceColumn: Tax Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Profit
+		dataType: double
+		lineageTag: 87cdc3e4-637a-41d7-bd9e-7c67fe3f6b52
+		summarizeBy: sum
+		sourceColumn: Profit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Including Tax'
+		dataType: double
+		lineageTag: 41a38988-fb2c-431e-90f6-fe968152548e
+		summarizeBy: sum
+		sourceColumn: Total Including Tax
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Dry Items'
+		dataType: int64
+		formatString: 0
+		lineageTag: 129a7786-eabd-4c78-9234-e326289f5610
+		summarizeBy: sum
+		sourceColumn: Total Dry Items
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Chiller Items'
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a471006-c30e-41e8-81e7-fc5ccb60df83
+		summarizeBy: sum
+		sourceColumn: Total Chiller Items
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI City ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 37e03826-5463-46e0-8b45-e790fc22fd16
+		summarizeBy: count
+		sourceColumn: WWI City ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Customer ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 1cd6f175-8b41-4ed5-8136-d065efe4b0e3
+		summarizeBy: count
+		sourceColumn: WWI Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Bill To Customer ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f83bc35-8017-47c7-8560-bf5727d409b3
+		summarizeBy: count
+		sourceColumn: WWI Bill To Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Stock Item ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: c630a840-72be-4afe-aa91-f30613b0539a
+		summarizeBy: count
+		sourceColumn: WWI Stock Item ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Salesperson ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9858f8f1-7f5e-40a3-9036-9cac84eb20b1
+		summarizeBy: count
+		sourceColumn: WWI Salesperson ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Modified When'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 31c79d5a-4eb0-417b-b72e-479af35d7fb6
+		summarizeBy: none
+		sourceColumn: Last Modified When
+
+		variation Variation
+			isDefault
+			relationship: d86c301a-f1b5-4df9-99a4-da54a4439b5e
+			defaultHierarchy: LocalDateTable_78fdb54b-a54b-4240-9bb1-62d7c4e21c7e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Integration Sale_Staging' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-HL02RKLV\SQLEXPRESS01", "WideWorldImportersDW"),
+				    Integration_Sale_Staging = Source{[Schema="Integration",Item="Sale_Staging"]}[Data]
+				in
+				    Integration_Sale_Staging
+
+	annotation PBI_ResultType = Table
+

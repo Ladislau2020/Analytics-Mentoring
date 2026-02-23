@@ -1,0 +1,153 @@
+table 'Dimension Customer'
+	lineageTag: 402557ce-f016-45f0-b6bd-9d8ad7197e15
+	sourceLineageTag: 76b30f8e-9b31-490e-a081-bd9d6eeb033a
+
+	measure 'Total Customers' = EXTERNALMEASURE("Total Customers", INTEGER, "DirectQuery para AS - WWI")
+		formatString: 0
+		lineageTag: 13fa3120-017b-40c7-9324-afabf39e4982
+		sourceLineageTag: 2ccc2a28-2f36-4bab-8316-ce5a4dffc30e
+		dataCategory: Uncategorized
+
+	measure 'Active customers' = EXTERNALMEASURE("Active customers", INTEGER, "DirectQuery para AS - WWI")
+		formatString: 0
+		lineageTag: a8d81d98-3fa2-4c7d-9a6a-43139ee16b2a
+		sourceLineageTag: 6ce1ce56-4395-4e14-9ec1-cf9cee9332df
+		dataCategory: Uncategorized
+
+	measure medida_teste = "Teste"
+		lineageTag: dbd982ba-dac4-4166-8ee9-2bd6622fa23b
+
+		changedProperty = Name
+
+	column 'Customer Key'
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		lineageTag: 41d47a4a-06e1-4599-96ac-70bab3c920a5
+		sourceLineageTag: 8faa3a27-0205-4eee-a8cb-b23ae01bb16e
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Customer Key
+
+		annotation SummarizationSetBy = User
+
+	column 'WWI Customer ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: c1555330-1c40-400a-b50b-3c559fba572c
+		sourceLineageTag: 43fb686c-7d92-4c36-a1eb-b0f993c8a41c
+		dataCategory: Uncategorized
+		summarizeBy: count
+		sourceColumn: WWI Customer ID
+
+		annotation SummarizationSetBy = User
+
+	column Customer
+		dataType: string
+		lineageTag: 1237e1fd-8693-4eb1-83d4-a4969bb1511e
+		sourceLineageTag: 88900d9a-451c-4b34-80f2-155d8f77946d
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Customer
+
+		annotation SummarizationSetBy = User
+
+	column 'Bill To Customer'
+		dataType: string
+		lineageTag: 27ee358f-52c0-40f4-8316-6664f79b750b
+		sourceLineageTag: 6f23285c-41d6-4f1f-8063-894356e26fd0
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Bill To Customer
+
+		annotation SummarizationSetBy = User
+
+	column Category
+		dataType: string
+		lineageTag: 9fa08a2e-11c8-49da-9fbf-0867d050840b
+		sourceLineageTag: 7f96b808-9ea0-401d-abab-23be2f856b08
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = User
+
+	column 'Buying Group'
+		dataType: string
+		lineageTag: 13eb4c3f-49a4-4804-8807-d6482ea90ded
+		sourceLineageTag: 58cd3ea9-113e-4ef3-9a74-9ef6a116b3f1
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Buying Group
+
+		annotation SummarizationSetBy = User
+
+	column 'Primary Contact'
+		dataType: string
+		lineageTag: 15770aff-8784-4a37-9e80-9ecba1c0abe8
+		sourceLineageTag: 3c6ebfc9-63dd-4e8c-90e3-d3a512796d00
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Primary Contact
+
+		annotation SummarizationSetBy = User
+
+	column 'Postal Code'
+		dataType: string
+		lineageTag: 57404c9f-db80-4a6e-9054-ddf5a0b50193
+		sourceLineageTag: e20a6094-dc7b-4c5e-a723-23a168d728d9
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Postal Code
+
+		annotation SummarizationSetBy = User
+
+	column 'Valid From'
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: bd3d28ab-73b0-4382-b8f2-597e39016ad1
+		sourceLineageTag: 57bf91e2-61b7-43a0-99bd-76cb1e9abc1e
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Valid From
+
+		variation Variação
+			isDefault
+			relationship: c642df7b-0ee7-4e9b-b7d3-79ff51963288
+			defaultHierarchy: LocalDateTable_9da1aead-5e73-4990-bc92-88a90468204c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Valid To'
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: c81ef7ab-b8a6-4af6-b317-4bc0837acc96
+		sourceLineageTag: 4b2c983f-b456-46c1-a51a-f3430cdbfebb
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Valid To
+
+		variation Variação
+			isDefault
+			relationship: e2f2e42e-38f8-4da3-95a2-d0e2ec8160aa
+			defaultHierarchy: LocalDateTable_283a0177-bb88-4340-a0eb-34c5d682db22.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Lineage Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5c64add0-da39-4645-825b-fc1b88a07925
+		sourceLineageTag: a37ec5f2-ebad-4f2f-91f3-c1a8ae67c44b
+		dataCategory: Uncategorized
+		summarizeBy: count
+		sourceColumn: Lineage Key
+
+		annotation SummarizationSetBy = User
+
+	partition 'Dimension Customer' = entity
+		mode: directQuery
+		source
+			entityName: Dimension Customer
+			expressionSource: 'DirectQuery para AS - WWI'
+

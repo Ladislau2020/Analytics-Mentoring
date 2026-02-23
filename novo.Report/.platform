@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "novo"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1702585d-e0bb-8f07-4f00-51d0ec5ae589"
+  }
+}

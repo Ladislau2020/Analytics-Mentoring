@@ -1,0 +1,29 @@
+model Model
+	culture: pt-PT
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-PT
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DirectQuery para AS - WWI"]
+
+ref table 'Dimension Customer'
+ref table 'Dimension Date'
+ref table 'Dimension Employee'
+ref table 'Dimension Payment Method'
+ref table 'Dimension Stock Item'
+ref table LocalDateTable_9da1aead-5e73-4990-bc92-88a90468204c
+ref table LocalDateTable_283a0177-bb88-4340-a0eb-34c5d682db22
+ref table LocalDateTable_4b9b452a-a97c-4d4f-bc9e-b8e01eb37c46
+ref table LocalDateTable_274ad19e-ec39-4795-9ba4-23f3d71a8499
+ref table LocalDateTable_19046b1a-9a11-4e59-8c26-a9f1cebb7f4a
+ref table LocalDateTable_1b5b4e7c-2cd1-4026-8045-97c8595966a7
+ref table LocalDateTable_8f2b4b4d-0510-4673-8cfa-b91182a96ea4
+ref table LocalDateTable_7f9fbb21-2eb5-4f28-8a34-2f9cd7c065ea
+ref table LocalDateTable_1050c6f1-0720-4db9-8371-1ecc3161b5db
+
+ref cultureInfo pt-PT
+

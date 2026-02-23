@@ -1,0 +1,133 @@
+table 'Integration City_Staging'
+	lineageTag: 8c375664-897c-4eeb-92ba-193d89248e51
+
+	column 'City Staging Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7916663b-efcf-44f1-97f2-a81901836836
+		summarizeBy: count
+		sourceColumn: City Staging Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI City ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e430385-ecea-4e0e-8af3-9f6c0b94ee13
+		summarizeBy: count
+		sourceColumn: WWI City ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 4bbdb7e8-c882-4831-b47c-41a80945e592
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'State Province'
+		dataType: string
+		lineageTag: be5240be-0b7a-4924-8369-35f5240e5754
+		summarizeBy: none
+		sourceColumn: State Province
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: ab35e6f8-99b6-4d02-9c96-a29d2007ae49
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Continent
+		dataType: string
+		lineageTag: b4cf946a-84d2-45a7-be90-9a1fdac8a19a
+		summarizeBy: none
+		sourceColumn: Continent
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Territory'
+		dataType: string
+		lineageTag: e9d9aed5-b081-4310-9719-3e344a0a6a93
+		summarizeBy: none
+		sourceColumn: Sales Territory
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: d9e6fc9b-7ed1-4045-8e31-eb2d5d7e6f79
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subregion
+		dataType: string
+		lineageTag: c6050e3d-c151-406e-882d-1e0e3377deef
+		summarizeBy: none
+		sourceColumn: Subregion
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		lineageTag: 9043c05d-f495-4e82-a90d-5c22bbae51a3
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Latest Recorded Population'
+		dataType: int64
+		formatString: 0
+		lineageTag: e29c772a-a2ca-4409-8fb4-f0e67418d3dd
+		summarizeBy: sum
+		sourceColumn: Latest Recorded Population
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valid From'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 1833e6df-d25b-4fec-9bf8-de79737ac276
+		summarizeBy: none
+		sourceColumn: Valid From
+
+		variation Variation
+			isDefault
+			relationship: 7e1e893e-80f1-434a-b5ef-dc64c21dfd00
+			defaultHierarchy: LocalDateTable_ff7eb434-4d45-430d-95ec-3117bb85d031.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valid To'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: de11bdc0-f0f9-410c-9651-cf75f2bfe298
+		summarizeBy: none
+		sourceColumn: Valid To
+
+		variation Variation
+			isDefault
+			relationship: 7e19601d-d263-41a0-aec6-26e2467e366c
+			defaultHierarchy: LocalDateTable_3c9358a2-7a35-4a6f-80c7-8eb04e96357a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Integration City_Staging' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-HL02RKLV\SQLEXPRESS01", "WideWorldImportersDW"),
+				    Integration_City_Staging = Source{[Schema="Integration",Item="City_Staging"]}[Data]
+				in
+				    Integration_City_Staging
+
+	annotation PBI_ResultType = Table
+

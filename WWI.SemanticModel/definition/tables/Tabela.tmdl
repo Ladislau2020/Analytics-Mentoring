@@ -1,0 +1,22 @@
+table Tabela
+	lineageTag: b48b898a-c0c5-4648-9c87-0901a1771c37
+
+	column Column
+		formatString: 0
+		lineageTag: 24fcb645-4c24-4421-9d92-a248438829f7
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tabela = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 409399f313934ffc9d9f83c3f4ea0211
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":null}
+
+	annotation 277cc1b9-af89-4597-8e15-cacc25c0886b = Para utilizar carateres especiais no nome de uma tabela calculada, coloque o nome completo entre parênteses retos ( [] ) e adicione um ] a qualquer parêntese reto de fecho no nome.
+

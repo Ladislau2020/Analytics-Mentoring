@@ -1,0 +1,95 @@
+table 'Integration StockHolding_Staging'
+	lineageTag: 5e12b6db-9bac-41e8-9f16-11e3a57d9d1c
+
+	column 'Stock Holding Staging Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: e0bfbdb4-a1c1-4e37-bd97-1167b250a8e6
+		summarizeBy: count
+		sourceColumn: Stock Holding Staging Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stock Item Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ee439d5-164e-499d-b57d-7502c4427026
+		summarizeBy: count
+		sourceColumn: Stock Item Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Quantity On Hand'
+		dataType: int64
+		formatString: 0
+		lineageTag: cad5deb5-3055-4677-bd28-82bcadd14c06
+		summarizeBy: sum
+		sourceColumn: Quantity On Hand
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bin Location'
+		dataType: string
+		lineageTag: 827bb847-caeb-42e0-a67b-73be753c2aef
+		summarizeBy: none
+		sourceColumn: Bin Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Stocktake Quantity'
+		dataType: int64
+		formatString: 0
+		lineageTag: 59ff6b8b-35eb-4f60-8b9e-a8e7fb5e0b9b
+		summarizeBy: sum
+		sourceColumn: Last Stocktake Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Cost Price'
+		dataType: double
+		lineageTag: e1206b5c-2eb4-4790-8e3b-75c59a127afe
+		summarizeBy: sum
+		sourceColumn: Last Cost Price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Reorder Level'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a6b373b-3187-4e4a-ab62-772a4dc4273d
+		summarizeBy: sum
+		sourceColumn: Reorder Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Target Stock Level'
+		dataType: int64
+		formatString: 0
+		lineageTag: b598b4bb-6db2-4327-b69e-2abdee2139c9
+		summarizeBy: sum
+		sourceColumn: Target Stock Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Stock Item ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: caf29a57-4984-455f-8555-336e8bc24d00
+		summarizeBy: count
+		sourceColumn: WWI Stock Item ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Integration StockHolding_Staging' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-HL02RKLV\SQLEXPRESS01", "WideWorldImportersDW"),
+				    Integration_StockHolding_Staging = Source{[Schema="Integration",Item="StockHolding_Staging"]}[Data]
+				in
+				    Integration_StockHolding_Staging
+
+	annotation PBI_ResultType = Table
+

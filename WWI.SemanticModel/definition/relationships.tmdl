@@ -1,0 +1,411 @@
+relationship 78f256bf-61c9-4538-9f81-ccf4ebd815a4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Dimension City'.'Valid From'
+	toColumn: LocalDateTable_84c8a99c-a988-4dbf-ba25-3ff807039542.Date
+
+relationship e58f0857-cde5-46dc-b557-f933c278b947
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Dimension City'.'Valid To'
+	toColumn: LocalDateTable_14a700ee-cca9-4978-b81f-a3668fca1715.Date
+
+relationship 01185015-b9df-465a-bf8e-20aa02337617
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Dimension Customer'.'Valid From'
+	toColumn: LocalDateTable_9da1aead-5e73-4990-bc92-88a90468204c.Date
+
+relationship c7ab7cb2-4c3f-4385-87f2-dca78ddbc248
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Dimension Customer'.'Valid To'
+	toColumn: LocalDateTable_283a0177-bb88-4340-a0eb-34c5d682db22.Date
+
+relationship 960fd6f7-c155-4ded-a757-a96d28b1af33
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Dimension Date'.Date
+	toColumn: LocalDateTable_4b9b452a-a97c-4d4f-bc9e-b8e01eb37c46.Date
+
+relationship 07466a03-8b1b-45ca-a195-2436bee1995e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Dimension Employee'.'Valid From'
+	toColumn: LocalDateTable_274ad19e-ec39-4795-9ba4-23f3d71a8499.Date
+
+relationship df9398d5-c346-4b64-925b-73d2d01a2d79
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Dimension Employee'.'Valid To'
+	toColumn: LocalDateTable_19046b1a-9a11-4e59-8c26-a9f1cebb7f4a.Date
+
+relationship 01a6b1df-dec4-471c-b1d9-bb59d6b092b9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Dimension Payment Method'.'Valid From'
+	toColumn: LocalDateTable_1b5b4e7c-2cd1-4026-8045-97c8595966a7.Date
+
+relationship 132677dc-364e-44dc-b850-f72ca53b1ff0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Dimension Payment Method'.'Valid To'
+	toColumn: LocalDateTable_8f2b4b4d-0510-4673-8cfa-b91182a96ea4.Date
+
+relationship aaa0e273-b148-473e-b1fa-c20a24bd800a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Dimension Stock Item'.'Valid From'
+	toColumn: LocalDateTable_7f9fbb21-2eb5-4f28-8a34-2f9cd7c065ea.Date
+
+relationship 66b2d86e-d4cb-49d8-9585-c8dbd2f6822f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Dimension Stock Item'.'Valid To'
+	toColumn: LocalDateTable_1050c6f1-0720-4db9-8371-1ecc3161b5db.Date
+
+relationship b6d9fcb4-15ec-4eea-8059-81fa06202a5f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Dimension Supplier'.'Valid From'
+	toColumn: LocalDateTable_a9d41693-6457-4c89-9e2c-77a756fa1b54.Date
+
+relationship 283d8031-ff82-4d03-85c3-10a113830e25
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Dimension Supplier'.'Valid To'
+	toColumn: LocalDateTable_77acd13c-a150-4793-952f-c89213dfaf4e.Date
+
+relationship 106b53ec-0bd6-4714-b7c9-005dca197cf2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Dimension Transaction Type'.'Valid From'
+	toColumn: LocalDateTable_669e85b8-b3d8-4841-856c-0ed723478d94.Date
+
+relationship e1b10cb0-31d6-4402-b8b7-fcdaccc525b2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Dimension Transaction Type'.'Valid To'
+	toColumn: LocalDateTable_7b1ab191-4bff-4adf-bc28-1a47158ed014.Date
+
+relationship 7e1e893e-80f1-434a-b5ef-dc64c21dfd00
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration City_Staging'.'Valid From'
+	toColumn: LocalDateTable_ff7eb434-4d45-430d-95ec-3117bb85d031.Date
+
+relationship 7e19601d-d263-41a0-aec6-26e2467e366c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration City_Staging'.'Valid To'
+	toColumn: LocalDateTable_3c9358a2-7a35-4a6f-80c7-8eb04e96357a.Date
+
+relationship c9ac24f6-cd9a-4210-af41-fdb1e384c65f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration Customer_Staging'.'Valid From'
+	toColumn: LocalDateTable_4ea752f9-373b-4b46-a047-0e50ce8c97f0.Date
+
+relationship b6c38cd6-65d6-48bf-979c-de6ea9944ab9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration Customer_Staging'.'Valid To'
+	toColumn: LocalDateTable_fc2233ba-e722-42b2-9faf-95702ca35cf4.Date
+
+relationship 8b0ca33a-642d-4c7a-8738-ccf219cdd21b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration Employee_Staging'.'Valid From'
+	toColumn: LocalDateTable_77d5d89f-e11e-4fa5-9096-a08e3ae1ce8a.Date
+
+relationship 0d37d51a-201e-4364-a75e-d03a3ed070ed
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration Employee_Staging'.'Valid To'
+	toColumn: LocalDateTable_e97fa29e-5db1-4780-8c89-ca5021ab2c46.Date
+
+relationship ec60bac3-7881-4244-a5cb-a360fb580e46
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration ETL Cutoff'.'Cutoff Time'
+	toColumn: LocalDateTable_bd73b3d4-ce42-48f4-887f-c653e7b0d042.Date
+
+relationship 6eca133d-1747-44cd-b3a4-5e1b8cccb2fc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration Lineage'.'Data Load Started'
+	toColumn: LocalDateTable_4586e772-88dc-45ee-9b70-49c338c3bc71.Date
+
+relationship 9c13578e-90fc-4df9-8a01-788cf6e6852e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration Lineage'.'Data Load Completed'
+	toColumn: LocalDateTable_564ef0cb-02db-4d64-8558-90f51a8de155.Date
+
+relationship 53a440c3-dedc-4442-9647-829cde91ecae
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration Lineage'.'Source System Cutoff Time'
+	toColumn: LocalDateTable_8856ceed-2352-4807-b2a7-6dd88974a034.Date
+
+relationship c1e87738-7f07-4eb5-8c19-59ad0108c5fb
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration Movement_Staging'.'Date Key'
+	toColumn: LocalDateTable_d161de60-4fc4-40e3-90a0-2c264dcb73c0.Date
+
+relationship 498f7e72-0def-4457-afac-fbf004889f5c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration Movement_Staging'.'Last Modifed When'
+	toColumn: LocalDateTable_a43c9b22-dfc6-409d-9873-2cdad1cb1701.Date
+
+relationship f69d262b-ef7c-4620-a251-9172b9aab9b0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration PaymentMethod_Staging'.'Valid From'
+	toColumn: LocalDateTable_9b69e915-e9e4-4e06-a517-485cc065aa6a.Date
+
+relationship ef795e16-8d0a-4b1b-bf2e-ab020e9d29cc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration PaymentMethod_Staging'.'Valid To'
+	toColumn: LocalDateTable_dc9ff59c-a63c-4f6b-a390-201656e5da6b.Date
+
+relationship 6743de2a-9638-43e3-8827-069061367bdc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration Order_Staging'.'Order Date Key'
+	toColumn: LocalDateTable_26cecb70-e2ab-4c42-89b5-da9fb80b1610.Date
+
+relationship a9ab8aed-bef3-4ca2-a85d-1f1d3766b953
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration Order_Staging'.'Picked Date Key'
+	toColumn: LocalDateTable_44ecbb48-4d8a-4e79-b09d-2e25ebc89417.Date
+
+relationship 8f1e353e-6775-427f-9b00-df8a4b0166fc
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration Order_Staging'.'Last Modified When'
+	toColumn: LocalDateTable_05bfcf79-1ae9-4f17-b748-8659da23b191.Date
+
+relationship 13380d39-b836-447d-97ba-065a31b7592e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration Purchase_Staging'.'Date Key'
+	toColumn: LocalDateTable_dcb6ceda-4173-4a36-8dfb-1fadd1281462.Date
+
+relationship 98f50dd5-7338-409c-b1fd-7441fc2da0b8
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration Purchase_Staging'.'Last Modified When'
+	toColumn: LocalDateTable_fd4b78be-85c8-4de2-8ef6-06d000cda5c3.Date
+
+relationship f0193bdf-052d-4ae8-b18e-5ef991871026
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration Sale_Staging'.'Invoice Date Key'
+	toColumn: LocalDateTable_98560649-e7f7-475a-8e81-981472896f4c.Date
+
+relationship f808a3e4-84e3-4ca5-b169-2c649b6b3a2f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration Sale_Staging'.'Delivery Date Key'
+	toColumn: LocalDateTable_50c1e3d5-e2fe-4996-b235-386b2a70e577.Date
+
+relationship d86c301a-f1b5-4df9-99a4-da54a4439b5e
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration Sale_Staging'.'Last Modified When'
+	toColumn: LocalDateTable_78fdb54b-a54b-4240-9bb1-62d7c4e21c7e.Date
+
+relationship 34465037-fe2b-46c5-968f-f10ef500e380
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration StockItem_Staging'.'Valid From'
+	toColumn: LocalDateTable_b0b494d3-5f0f-4b00-8f58-051cd3d9c6ed.Date
+
+relationship dc5e83f8-a13b-49c5-8d0a-5c6bab03a4f7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration StockItem_Staging'.'Valid To'
+	toColumn: LocalDateTable_9be384b4-bb8e-481c-aa90-e2fea1d7c188.Date
+
+relationship ffa72e0b-1997-46ca-bd74-4e153d938f4d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration Supplier_Staging'.'Valid From'
+	toColumn: LocalDateTable_93820d30-55e2-4e4c-aa4d-6699fc009005.Date
+
+relationship c5d07854-8f2e-4429-9e34-6addecb5c7e0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration Supplier_Staging'.'Valid To'
+	toColumn: LocalDateTable_c246b161-36d6-44b1-ae11-0bb3b3585b87.Date
+
+relationship d3ba3175-2fd6-45f5-ab8e-4db1553d311f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration Transaction_Staging'.'Date Key'
+	toColumn: LocalDateTable_e580a81b-6e93-4550-945e-adeefc3b12e1.Date
+
+relationship 49b277b4-0d44-470f-ab26-c1f16b1d39a9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration Transaction_Staging'.'Last Modified When'
+	toColumn: LocalDateTable_6e934832-e776-4be6-981e-b58c961a5a1b.Date
+
+relationship 4c031bb5-25dd-4f73-acec-04fa66183580
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration TransactionType_Staging'.'Valid From'
+	toColumn: LocalDateTable_1c6b6442-73ae-4fd5-a3f4-6457577bc8d5.Date
+
+relationship 1de0d393-71cc-4e11-8cd5-b1caa93e639a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration TransactionType_Staging'.'Valid To'
+	toColumn: LocalDateTable_cf8127db-d037-49d5-bb5d-597460d4e53b.Date
+
+relationship e617b3e1-5e4d-4fdc-9dc3-5b6125d74677
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Integration GenerateDateDimensionColumns'.Date
+	toColumn: LocalDateTable_b0b3dbb9-756d-4208-b1a2-4622dc365dea.Date
+
+relationship 31cb970f-0b2f-442b-adab-02400cf7af9a
+	fromColumn: 'Fact Movement'.'Customer Key'
+	toColumn: 'Dimension Customer'.'Customer Key'
+
+	annotation PBI_IsFromSource = FS
+
+relationship 1c241e37-3662-4825-a302-339aff17b287
+	fromColumn: 'Fact Movement'.'Date Key'
+	toColumn: 'Dimension Date'.Date
+
+	annotation PBI_IsFromSource = FS
+
+relationship d4030e51-a976-41ca-a9e1-4241290a8012
+	fromColumn: 'Fact Movement'.'Stock Item Key'
+	toColumn: 'Dimension Stock Item'.'Stock Item Key'
+
+	annotation PBI_IsFromSource = FS
+
+relationship c09c400f-2e85-4b31-929e-f4dcb1b18932
+	fromColumn: 'Fact Movement'.'Supplier Key'
+	toColumn: 'Dimension Supplier'.'Supplier Key'
+
+	annotation PBI_IsFromSource = FS
+
+relationship 1a7ba6c1-8807-4c8a-9935-fe6df09e136d
+	fromColumn: 'Fact Movement'.'Transaction Type Key'
+	toColumn: 'Dimension Transaction Type'.'Transaction Type Key'
+
+	annotation PBI_IsFromSource = FS
+
+relationship e0c2d27c-064b-4546-9a66-d77a1f536440
+	fromColumn: 'Fact Order'.'City Key'
+	toColumn: 'Dimension City'.'City Key'
+
+	annotation PBI_IsFromSource = FS
+
+relationship 41c649bb-ac3f-4546-8b0e-aea122ccb8f6
+	fromColumn: 'Fact Order'.'Customer Key'
+	toColumn: 'Dimension Customer'.'Customer Key'
+
+	annotation PBI_IsFromSource = FS
+
+relationship 2ecc29d5-ba58-4d74-b1c4-955983d6b6a9
+	fromColumn: 'Fact Order'.'Order Date Key'
+	toColumn: 'Dimension Date'.Date
+
+	annotation PBI_IsFromSource = FS
+
+relationship bd3498b0-09ed-4275-8736-057cb9c228c2
+	isActive: false
+	fromColumn: 'Fact Order'.'Picked Date Key'
+	toColumn: 'Dimension Date'.Date
+
+	annotation PBI_IsFromSource = FS
+
+relationship 7441ca31-db93-4a29-9733-0a4361b748ae
+	fromColumn: 'Fact Order'.'Picker Key'
+	toColumn: 'Dimension Employee'.'Employee Key'
+
+	annotation PBI_IsFromSource = FS
+
+relationship a5f6b256-9ff5-47e6-a845-b161555726cb
+	isActive: false
+	fromColumn: 'Fact Order'.'Salesperson Key'
+	toColumn: 'Dimension Employee'.'Employee Key'
+
+	annotation PBI_IsFromSource = FS
+
+relationship 501a3582-ecf6-4121-9f48-e013265daa27
+	fromColumn: 'Fact Order'.'Stock Item Key'
+	toColumn: 'Dimension Stock Item'.'Stock Item Key'
+
+	annotation PBI_IsFromSource = FS
+
+relationship 276a584f-e69e-4d9f-aec0-55d4e0439189
+	fromColumn: 'Fact Purchase'.'Date Key'
+	toColumn: 'Dimension Date'.Date
+
+	annotation PBI_IsFromSource = FS
+
+relationship 9fec9fa3-e56b-45c8-b66b-815a7056d32c
+	fromColumn: 'Fact Purchase'.'Stock Item Key'
+	toColumn: 'Dimension Stock Item'.'Stock Item Key'
+
+	annotation PBI_IsFromSource = FS
+
+relationship 5fe9828e-808c-4b6b-89f1-241a12cff3ad
+	fromColumn: 'Fact Purchase'.'Supplier Key'
+	toColumn: 'Dimension Supplier'.'Supplier Key'
+
+	annotation PBI_IsFromSource = FS
+
+relationship cc74cfb2-ef3b-4de0-97f8-abdad1fe4a19
+	fromColumn: 'Fact Sale'.'City Key'
+	toColumn: 'Dimension City'.'City Key'
+
+	annotation PBI_IsFromSource = FS
+
+relationship 51fad837-2918-4bf9-bb3b-7e2470fa5ef6
+	fromColumn: 'Fact Sale'.'Bill To Customer Key'
+	toColumn: 'Dimension Customer'.'Customer Key'
+
+	annotation PBI_IsFromSource = FS
+
+relationship 774b0e47-6eac-4cd1-9fb7-531e729c521f
+	isActive: false
+	fromColumn: 'Fact Sale'.'Customer Key'
+	toColumn: 'Dimension Customer'.'Customer Key'
+
+	annotation PBI_IsFromSource = FS
+
+relationship 59da25b0-3daa-4f6c-8745-bae8b36958c8
+	fromColumn: 'Fact Sale'.'Delivery Date Key'
+	toColumn: 'Dimension Date'.Date
+
+	annotation PBI_IsFromSource = FS
+
+relationship 3e0cc268-9085-4874-9e79-da0264c13f32
+	isActive: false
+	fromColumn: 'Fact Sale'.'Invoice Date Key'
+	toColumn: 'Dimension Date'.Date
+
+	annotation PBI_IsFromSource = FS
+
+relationship bd83eea0-1389-4c9d-81ee-0d890b47c4bc
+	fromColumn: 'Fact Sale'.'Salesperson Key'
+	toColumn: 'Dimension Employee'.'Employee Key'
+
+	annotation PBI_IsFromSource = FS
+
+relationship 0fca3d98-f60c-4066-bafd-a141b7ba72e7
+	fromColumn: 'Fact Sale'.'Stock Item Key'
+	toColumn: 'Dimension Stock Item'.'Stock Item Key'
+
+	annotation PBI_IsFromSource = FS
+
+relationship 9db034d2-bae1-4154-849c-5a465e906d64
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'Fact Stock Holding'.'Stock Item Key'
+	toColumn: 'Dimension Stock Item'.'Stock Item Key'
+
+	annotation PBI_IsFromSource = FS
+
+relationship 07b5a02a-ee72-4751-8cf7-40e8ebbd5118
+	fromColumn: 'Fact Transaction'.'Bill To Customer Key'
+	toColumn: 'Dimension Customer'.'Customer Key'
+
+	annotation PBI_IsFromSource = FS
+
+relationship d901051f-75cd-45e9-b110-f2aac735a43a
+	isActive: false
+	fromColumn: 'Fact Transaction'.'Customer Key'
+	toColumn: 'Dimension Customer'.'Customer Key'
+
+	annotation PBI_IsFromSource = FS
+
+relationship 0606f0a3-60de-421e-b392-d4496c2118ab
+	fromColumn: 'Fact Transaction'.'Date Key'
+	toColumn: 'Dimension Date'.Date
+
+	annotation PBI_IsFromSource = FS
+
+relationship d0b02868-4ced-4348-9484-f555fba1ebb7
+	fromColumn: 'Fact Transaction'.'Payment Method Key'
+	toColumn: 'Dimension Payment Method'.'Payment Method Key'
+
+	annotation PBI_IsFromSource = FS
+
+relationship b6b0adb1-7dbf-4772-b626-ae1f2c6cffd1
+	fromColumn: 'Fact Transaction'.'Supplier Key'
+	toColumn: 'Dimension Supplier'.'Supplier Key'
+
+	annotation PBI_IsFromSource = FS
+
+relationship 41486e96-81e3-41a4-bae8-0c61ee5d6573
+	fromColumn: 'Fact Transaction'.'Transaction Type Key'
+	toColumn: 'Dimension Transaction Type'.'Transaction Type Key'
+
+	annotation PBI_IsFromSource = FS
+

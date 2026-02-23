@@ -1,0 +1,82 @@
+table 'Integration Lineage'
+	lineageTag: 27fd48d0-4115-458e-baa6-4df9f7922470
+
+	column 'Lineage Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9bf6c231-d968-4fb4-920f-8bc027c2d0c8
+		summarizeBy: count
+		sourceColumn: Lineage Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Load Started'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 86ccee15-91be-4b53-88d6-9a3e1b934a33
+		summarizeBy: none
+		sourceColumn: Data Load Started
+
+		variation Variation
+			isDefault
+			relationship: 6eca133d-1747-44cd-b3a4-5e1b8cccb2fc
+			defaultHierarchy: LocalDateTable_4586e772-88dc-45ee-9b70-49c338c3bc71.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Table Name'
+		dataType: string
+		lineageTag: 90d6620a-bc55-40c1-9b5c-ded18935d02d
+		summarizeBy: none
+		sourceColumn: Table Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Data Load Completed'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c887d832-4662-40f9-be66-79c49188714e
+		summarizeBy: none
+		sourceColumn: Data Load Completed
+
+		variation Variation
+			isDefault
+			relationship: 9c13578e-90fc-4df9-8a01-788cf6e6852e
+			defaultHierarchy: LocalDateTable_564ef0cb-02db-4d64-8558-90f51a8de155.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Was Successful'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: fb491b27-eca9-4f8f-953d-d0081bae0519
+		summarizeBy: none
+		sourceColumn: Was Successful
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Source System Cutoff Time'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: f88bbad2-d74e-4354-9f22-385a55ded00c
+		summarizeBy: none
+		sourceColumn: Source System Cutoff Time
+
+		variation Variation
+			isDefault
+			relationship: 53a440c3-dedc-4442-9647-829cde91ecae
+			defaultHierarchy: LocalDateTable_8856ceed-2352-4807-b2a7-6dd88974a034.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Integration Lineage' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-HL02RKLV\SQLEXPRESS01", "WideWorldImportersDW"),
+				    Integration_Lineage = Source{[Schema="Integration",Item="Lineage"]}[Data]
+				in
+				    Integration_Lineage
+
+	annotation PBI_ResultType = Table
+

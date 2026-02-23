@@ -1,0 +1,133 @@
+table 'Dimension Customer'
+	lineageTag: 76b30f8e-9b31-490e-a081-bd9d6eeb033a
+
+	measure 'Total Customers' = COUNTROWS('Dimension Customer')
+		formatString: 0
+		lineageTag: 2ccc2a28-2f36-4bab-8316-ce5a4dffc30e
+
+	measure 'Active customers' =
+			
+			CALCULATE(
+			    [Total Customers],
+			    YEAR('Dimension Customer'[Valid To]) = 9999
+			)
+		formatString: 0
+		lineageTag: 6ce1ce56-4395-4e14-9ec1-cf9cee9332df
+
+	measure 'Total Sales Amount' = SUM('Fact Sale'[Total Including Tax])
+		lineageTag: 953c2283-19ec-4b70-951f-407e6e640a2a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Customer Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8faa3a27-0205-4eee-a8cb-b23ae01bb16e
+		summarizeBy: none
+		sourceColumn: Customer Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Customer ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 43fb686c-7d92-4c36-a1eb-b0f993c8a41c
+		summarizeBy: count
+		sourceColumn: WWI Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer
+		dataType: string
+		lineageTag: 88900d9a-451c-4b34-80f2-155d8f77946d
+		summarizeBy: none
+		sourceColumn: Customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bill To Customer'
+		dataType: string
+		lineageTag: 6f23285c-41d6-4f1f-8063-894356e26fd0
+		summarizeBy: none
+		sourceColumn: Bill To Customer
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 7f96b808-9ea0-401d-abab-23be2f856b08
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Buying Group'
+		dataType: string
+		lineageTag: 58cd3ea9-113e-4ef3-9a74-9ef6a116b3f1
+		summarizeBy: none
+		sourceColumn: Buying Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Primary Contact'
+		dataType: string
+		lineageTag: 3c6ebfc9-63dd-4e8c-90e3-d3a512796d00
+		summarizeBy: none
+		sourceColumn: Primary Contact
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Postal Code'
+		dataType: string
+		lineageTag: e20a6094-dc7b-4c5e-a723-23a168d728d9
+		summarizeBy: none
+		sourceColumn: Postal Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valid From'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 57bf91e2-61b7-43a0-99bd-76cb1e9abc1e
+		summarizeBy: none
+		sourceColumn: Valid From
+
+		variation Variation
+			isDefault
+			relationship: 01185015-b9df-465a-bf8e-20aa02337617
+			defaultHierarchy: LocalDateTable_9da1aead-5e73-4990-bc92-88a90468204c.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Valid To'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4b2c983f-b456-46c1-a51a-f3430cdbfebb
+		summarizeBy: none
+		sourceColumn: Valid To
+
+		variation Variation
+			isDefault
+			relationship: c7ab7cb2-4c3f-4385-87f2-dca78ddbc248
+			defaultHierarchy: LocalDateTable_283a0177-bb88-4340-a0eb-34c5d682db22.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Lineage Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: a37ec5f2-ebad-4f2f-91f3-c1a8ae67c44b
+		summarizeBy: count
+		sourceColumn: Lineage Key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dimension Customer' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-HL02RKLV\SQLEXPRESS01", "WideWorldImportersDW"),
+				    Dimension_Customer = Source{[Schema="Dimension",Item="Customer"]}[Data]
+				in
+				    Dimension_Customer
+

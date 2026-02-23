@@ -1,0 +1,86 @@
+table 'Dimension Payment Method'
+	lineageTag: cd8a1751-aaa9-48a9-8ab6-91dd1f799b03
+	sourceLineageTag: a2406cd0-ab67-48f2-8305-2f7f0943e82b
+
+	column 'Payment Method Key'
+		dataType: int64
+		isNullable: false
+		formatString: 0
+		lineageTag: 973038a8-b6d7-4bea-b89e-4da5fd6f85fd
+		sourceLineageTag: 8c21cdac-800b-4141-9470-9a50a088def6
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Payment Method Key
+
+		annotation SummarizationSetBy = User
+
+	column 'WWI Payment Method ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: a71d129c-3fa3-4215-960d-25e1cf3b3745
+		sourceLineageTag: 7fe536bc-ee41-4031-b3be-64fad939e3e0
+		dataCategory: Uncategorized
+		summarizeBy: count
+		sourceColumn: WWI Payment Method ID
+
+		annotation SummarizationSetBy = User
+
+	column 'Payment Method'
+		dataType: string
+		lineageTag: ec29c9c8-5325-4d0f-b9e3-0fd96f2808f2
+		sourceLineageTag: 0aaf19db-d4b9-4b1d-a621-9dc3ec803f57
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Payment Method
+
+		annotation SummarizationSetBy = User
+
+	column 'Valid From'
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: 89578b0d-25ad-4fe3-9982-26ab88e4fea5
+		sourceLineageTag: 3c07e851-2773-41f2-97b0-ff80e529ed88
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Valid From
+
+		variation Variação
+			isDefault
+			relationship: d475fcd6-ce91-49e1-97a8-58c63a04fdc1
+			defaultHierarchy: LocalDateTable_1b5b4e7c-2cd1-4026-8045-97c8595966a7.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Valid To'
+		dataType: dateTime
+		formatString: General Number
+		lineageTag: bc1bc661-0a43-4e84-ba64-d6f3ca8cbb9f
+		sourceLineageTag: 88d69586-7d40-4d77-959b-e369ec5092f0
+		dataCategory: Uncategorized
+		summarizeBy: none
+		sourceColumn: Valid To
+
+		variation Variação
+			isDefault
+			relationship: 4caa2f46-13f8-45bb-a9f8-2e46f1355001
+			defaultHierarchy: LocalDateTable_8f2b4b4d-0510-4673-8cfa-b91182a96ea4.'Date Hierarchy'
+
+		annotation SummarizationSetBy = User
+
+	column 'Lineage Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ed1920e-ed78-468f-99f6-7c844c593d18
+		sourceLineageTag: d3176d8d-56a7-46cd-843f-3e3f41d28d8d
+		dataCategory: Uncategorized
+		summarizeBy: count
+		sourceColumn: Lineage Key
+
+		annotation SummarizationSetBy = User
+
+	partition 'Dimension Payment Method' = entity
+		mode: directQuery
+		source
+			entityName: Dimension Payment Method
+			expressionSource: 'DirectQuery para AS - WWI'
+

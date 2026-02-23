@@ -1,0 +1,105 @@
+{
+  "config": "{\"version\":\"5.68\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY25SU11\",\"type\":2,\"version\":{\"visual\":\"2.4.0\",\"report\":\"3.0.0\",\"page\":\"2.3.0\"}}},\"activeSectionIndex\":0,\"modelExtensions\":[{\"name\":\"extension\",\"entities\":[{\"name\":\"Dimension City\",\"extends\":\"Dimension City\",\"measures\":[{\"name\":\"texte\",\"dataType\":3,\"expression\":\"\\\"teste\\\"\",\"errorMessage\":null,\"hidden\":false,\"formulaOverride\":null,\"formatInformation\":{\"formatString\":\"G\",\"format\":\"General\",\"thousandSeparator\":false,\"currencyFormat\":null,\"dateTimeCustomFormat\":null}}]}]}],\"defaultDrillFilterOtherVisuals\":true,\"linguisticSchemaSyncVersion\":0,\"settings\":{\"useNewFilterPaneExperience\":true,\"allowChangeFilterTypes\":true,\"useStylableVisualContainerHeader\":true,\"queryLimitOption\":6,\"exportDataMode\":1,\"useDefaultAggregateDisplayName\":true,\"useEnhancedTooltips\":true},\"objects\":{\"section\":[{\"properties\":{\"verticalAlignment\":{\"expr\":{\"Literal\":{\"Value\":\"'Top'\"}}}}}]}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "disabled": false,
+        "items": [
+          {
+            "name": "CY25SU11",
+            "path": "BaseThemes/CY25SU11.json",
+            "type": 202
+          }
+        ],
+        "name": "SharedResources",
+        "type": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "config": "{}",
+      "displayName": "Página 1",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "96e806ce2ae26413db38",
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"1a50fe1e991103d8c158\",\"layouts\":[{\"id\":0,\"position\":{\"x\":866.4370751233652,\"y\":36.74937023361745,\"z\":2000,\"width\":289.7546499189068,\"height\":148.41091825114736,\"tabOrder\":2000}}],\"singleVisual\":{\"visualType\":\"cardVisual\",\"projections\":{\"Data\":[{\"queryRef\":\"1_Medidas.CLV Estimado\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"1\",\"Entity\":\"1_Medidas\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"1\"}},\"Property\":\"CLV Estimado\"},\"Name\":\"1_Medidas.CLV Estimado\",\"NativeReferenceName\":\"CLV Estimado\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"1\"}},\"Property\":\"CLV Estimado\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true,\"objects\":{\"referenceLabel\":[{\"properties\":{\"value\":{\"expr\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"1_Medidas\"}},\"Property\":\"YoY Revenue Growth %\"}}}},\"selector\":{\"data\":[{\"dataViewWildcard\":{\"matchingOption\":0}}],\"metadata\":\"Dimension Customer.Total Sales Amount\",\"id\":\"field-5a128caf-fcce-8260-63d6-f4d30852c239\",\"order\":0}},{\"properties\":{},\"selector\":{\"data\":[{\"dataViewWildcard\":{\"matchingOption\":0}}],\"metadata\":\"1_Medidas.CLV Estimado\",\"id\":\"field-d17d99cb-a68a-1f6b-bd38-6b859b969236\",\"order\":0}},{\"properties\":{\"value\":{\"expr\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"1_Medidas\"}},\"Property\":\"YoY CLV Growth %\"}}}},\"selector\":{\"data\":[{\"dataViewWildcard\":{\"matchingOption\":0}}],\"metadata\":\"1_Medidas.CLV Estimado\",\"id\":\"field-a09b5492-4a86-6ca0-6601-4b23a4597bca\",\"order\":0}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"titleWrap\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}],\"spacing\":[{\"properties\":{\"verticalSpacing\":{\"expr\":{\"Literal\":{\"Value\":\"2D\"}}}},\"selector\":{\"id\":\"default\"}}],\"background\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"transparency\":{\"expr\":{\"Literal\":{\"Value\":\"0D\"}}}}}],\"border\":[{\"properties\":{\"width\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 148.41,
+          "width": 289.75,
+          "x": 866.44,
+          "y": 36.75,
+          "z": 2000.00
+        },
+        {
+          "config": "{\"name\":\"38ebf2e346db49979336\",\"layouts\":[{\"id\":0,\"position\":{\"x\":391.08192767048024,\"y\":467.92609591450446,\"z\":7001,\"width\":201.7159416405635,\"height\":252.48798137322234,\"tabOrder\":7001}}],\"singleVisual\":{\"visualType\":\"lineStackedColumnComboChart\",\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 252.49,
+          "width": 201.72,
+          "x": 391.08,
+          "y": 467.93,
+          "z": 7001.00
+        },
+        {
+          "config": "{\"name\":\"58c8fa31d3675a00ef0e\",\"layouts\":[{\"id\":0,\"position\":{\"x\":118.82150303689602,\"y\":239.12827486175325,\"z\":5000,\"width\":243.58408122563685,\"height\":170.80591061553804,\"tabOrder\":5000}}],\"singleVisual\":{\"visualType\":\"cardVisual\",\"projections\":{\"Data\":[{\"queryRef\":\"1_Medidas.Avg Sales per Customer\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"1\",\"Entity\":\"1_Medidas\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"1\"}},\"Property\":\"Avg Sales per Customer\"},\"Name\":\"1_Medidas.Avg Sales per Customer\",\"NativeReferenceName\":\"Avg Sales per Customer\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"1\"}},\"Property\":\"Avg Sales per Customer\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true,\"vcObjects\":{\"title\":[{\"properties\":{\"titleWrap\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}],\"spacing\":[{\"properties\":{\"verticalSpacing\":{\"expr\":{\"Literal\":{\"Value\":\"2D\"}}}},\"selector\":{\"id\":\"default\"}}],\"background\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"transparency\":{\"expr\":{\"Literal\":{\"Value\":\"0D\"}}}}}],\"border\":[{\"properties\":{\"width\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 170.81,
+          "width": 243.58,
+          "x": 118.82,
+          "y": 239.13,
+          "z": 5000.00
+        },
+        {
+          "config": "{\"name\":\"898a9e51622249d5c32b\",\"layouts\":[{\"id\":0,\"position\":{\"x\":455.9775179040885,\"y\":222.79031819418003,\"z\":3000,\"width\":201.99655516272324,\"height\":136.64472849243043,\"tabOrder\":3000}}],\"singleVisual\":{\"visualType\":\"cardVisual\",\"projections\":{\"Data\":[{\"queryRef\":\"1_Medidas.Total Orders\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"1\",\"Entity\":\"1_Medidas\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"1\"}},\"Property\":\"Total Orders\"},\"Name\":\"1_Medidas.Total Orders\",\"NativeReferenceName\":\"Total Orders\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"1\"}},\"Property\":\"Total Orders\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true}}",
+          "filters": "[]",
+          "height": 136.64,
+          "width": 202.00,
+          "x": 455.98,
+          "y": 222.79,
+          "z": 3000.00
+        },
+        {
+          "config": "{\"name\":\"8a9112a52583bc495799\",\"layouts\":[{\"id\":0,\"position\":{\"x\":1042.6586891487625,\"y\":277.74526334874446,\"z\":6000,\"width\":200.51128637476202,\"height\":325.27386456350285,\"tabOrder\":6000}}],\"singleVisual\":{\"visualType\":\"hundredPercentStackedBarChart\",\"projections\":{\"Y\":[{\"queryRef\":\"1_Medidas.Total Vendas\"}],\"Category\":[{\"queryRef\":\"Dimension Date.Date.Variation.Date Hierarchy.Year\",\"active\":true},{\"queryRef\":\"Dimension Date.Date.Variation.Date Hierarchy.Quarter\"},{\"queryRef\":\"Dimension Date.Date.Variation.Date Hierarchy.Month\"},{\"queryRef\":\"Dimension Date.Date.Variation.Date Hierarchy.Day\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"1\",\"Entity\":\"1_Medidas\",\"Type\":0},{\"Name\":\"d\",\"Entity\":\"Dimension Date\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"1\"}},\"Property\":\"Total Vendas\"},\"Name\":\"1_Medidas.Total Vendas\",\"NativeReferenceName\":\"Total Vendas\"},{\"HierarchyLevel\":{\"Expression\":{\"Hierarchy\":{\"Expression\":{\"PropertyVariationSource\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Name\":\"Variation\",\"Property\":\"Date\"}},\"Hierarchy\":\"Date Hierarchy\"}},\"Level\":\"Year\"},\"Name\":\"Dimension Date.Date.Variation.Date Hierarchy.Year\",\"NativeReferenceName\":\"Date Year\"},{\"HierarchyLevel\":{\"Expression\":{\"Hierarchy\":{\"Expression\":{\"PropertyVariationSource\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Name\":\"Variation\",\"Property\":\"Date\"}},\"Hierarchy\":\"Date Hierarchy\"}},\"Level\":\"Quarter\"},\"Name\":\"Dimension Date.Date.Variation.Date Hierarchy.Quarter\",\"NativeReferenceName\":\"Date Quarter\"},{\"HierarchyLevel\":{\"Expression\":{\"Hierarchy\":{\"Expression\":{\"PropertyVariationSource\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Name\":\"Variation\",\"Property\":\"Date\"}},\"Hierarchy\":\"Date Hierarchy\"}},\"Level\":\"Month\"},\"Name\":\"Dimension Date.Date.Variation.Date Hierarchy.Month\",\"NativeReferenceName\":\"Date Month\"},{\"HierarchyLevel\":{\"Expression\":{\"Hierarchy\":{\"Expression\":{\"PropertyVariationSource\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Name\":\"Variation\",\"Property\":\"Date\"}},\"Hierarchy\":\"Date Hierarchy\"}},\"Level\":\"Day\"},\"Name\":\"Dimension Date.Date.Variation.Date Hierarchy.Day\",\"NativeReferenceName\":\"Date Day\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"general\":[{\"properties\":{}}]}}}",
+          "filters": "[]",
+          "height": 325.27,
+          "width": 200.51,
+          "x": 1042.66,
+          "y": 277.75,
+          "z": 6000.00
+        },
+        {
+          "config": "{\"name\":\"98f9c0309bcf6f6d9a36\",\"layouts\":[{\"id\":0,\"position\":{\"x\":476.3283757203492,\"y\":25.441871700196693,\"z\":1000,\"width\":301.06214845232756,\"height\":159.71841678456812,\"tabOrder\":1000}}],\"singleVisual\":{\"visualType\":\"cardVisual\",\"projections\":{\"Data\":[{\"queryRef\":\"1_Medidas.Active Customers Count\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"1\",\"Entity\":\"1_Medidas\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"1\"}},\"Property\":\"Active Customers Count\"},\"Name\":\"1_Medidas.Active Customers Count\",\"NativeReferenceName\":\"Active Customers Count\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"1\"}},\"Property\":\"Active Customers Count\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true,\"objects\":{\"referenceLabel\":[{\"properties\":{\"value\":{\"expr\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"1_Medidas\"}},\"Property\":\"YoY Revenue Growth %\"}}}},\"selector\":{\"data\":[{\"dataViewWildcard\":{\"matchingOption\":0}}],\"metadata\":\"Dimension Customer.Total Sales Amount\",\"id\":\"field-5a128caf-fcce-8260-63d6-f4d30852c239\",\"order\":0}}]},\"vcObjects\":{\"title\":[{\"properties\":{\"titleWrap\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}}}}],\"spacing\":[{\"properties\":{\"verticalSpacing\":{\"expr\":{\"Literal\":{\"Value\":\"2D\"}}}},\"selector\":{\"id\":\"default\"}}],\"background\":[{\"properties\":{\"show\":{\"expr\":{\"Literal\":{\"Value\":\"true\"}}},\"transparency\":{\"expr\":{\"Literal\":{\"Value\":\"0D\"}}}}}],\"border\":[{\"properties\":{\"width\":{\"expr\":{\"Literal\":{\"Value\":\"1D\"}}}}}]}}}",
+          "filters": "[]",
+          "height": 159.72,
+          "width": 301.06,
+          "x": 476.33,
+          "y": 25.44,
+          "z": 1000.00
+        },
+        {
+          "config": "{\"name\":\"d1a85f5919db46278a35\",\"layouts\":[{\"id\":0,\"position\":{\"x\":723.3258997371046,\"y\":239.12827486175325,\"z\":4000,\"width\":201.99655516272324,\"height\":136.64472849243043,\"tabOrder\":4000}}],\"singleVisual\":{\"visualType\":\"cardVisual\",\"projections\":{\"Data\":[{\"queryRef\":\"1_Medidas.Ticket Medio\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"1\",\"Entity\":\"1_Medidas\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"1\"}},\"Property\":\"Ticket Medio\"},\"Name\":\"1_Medidas.Ticket Medio\",\"NativeReferenceName\":\"Ticket Medio\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"1\"}},\"Property\":\"Ticket Medio\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true}}",
+          "filters": "[]",
+          "height": 136.64,
+          "width": 202.00,
+          "x": 723.33,
+          "y": 239.13,
+          "z": 4000.00
+        },
+        {
+          "config": "{\"name\":\"f6d4d125d734b020bc4d\",\"layouts\":[{\"id\":0,\"position\":{\"x\":145.5840436177922,\"y\":26.855309016874287,\"z\":0,\"width\":285.51433796887403,\"height\":159.71841678456812,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"cardVisual\",\"projections\":{\"Data\":[{\"queryRef\":\"Dimension Customer.Total Sales Amount\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"Dimension Customer\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"Total Sales Amount\"},\"Name\":\"Dimension Customer.Total Sales Amount\",\"NativeReferenceName\":\"Total Sales Amount\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"Total Sales Amount\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true,\"objects\":{\"referenceLabel\":[{\"properties\":{\"value\":{\"expr\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Entity\":\"1_Medidas\"}},\"Property\":\"YoY Revenue Growth %\"}}}},\"selector\":{\"data\":[{\"dataViewWildcard\":{\"matchingOption\":0}}],\"metadata\":\"Dimension Customer.Total Sales Amount\",\"id\":\"field-5a128caf-fcce-8260-63d6-f4d30852c239\",\"order\":0}}]}}}",
+          "filters": "[]",
+          "height": 159.72,
+          "width": 285.51,
+          "x": 145.58,
+          "y": 26.86,
+          "z": 0.00
+        }
+      ],
+      "width": 1280.00
+    }
+  ]
+}

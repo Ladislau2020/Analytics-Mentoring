@@ -1,0 +1,142 @@
+table 'Integration Purchase_Staging'
+	lineageTag: 56824fc5-1957-46c8-b161-4cc38e5332be
+
+	column 'Purchase Staging Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: d7fef724-39dc-499e-8f1d-5740c3843638
+		summarizeBy: count
+		sourceColumn: Purchase Staging Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Key'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2bd598fb-9c5c-4034-abd4-d8021065148a
+		summarizeBy: none
+		sourceColumn: Date Key
+
+		variation Variation
+			isDefault
+			relationship: 13380d39-b836-447d-97ba-065a31b7592e
+			defaultHierarchy: LocalDateTable_dcb6ceda-4173-4a36-8dfb-1fadd1281462.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Supplier Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 96c92f06-1729-42e8-bfb2-5c53e3cefcef
+		summarizeBy: count
+		sourceColumn: Supplier Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Stock Item Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e7a2417-b886-4f06-b05f-b3acb3815fa9
+		summarizeBy: count
+		sourceColumn: Stock Item Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Purchase Order ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f6d38dd-4d00-44e3-8d65-540a79693d3c
+		summarizeBy: count
+		sourceColumn: WWI Purchase Order ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ordered Outers'
+		dataType: int64
+		formatString: 0
+		lineageTag: 56c8196f-5631-46a6-ac95-59c0ab63ea22
+		summarizeBy: sum
+		sourceColumn: Ordered Outers
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Ordered Quantity'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7f4d2ba6-a5f9-4255-bb2e-39ec3c89974a
+		summarizeBy: sum
+		sourceColumn: Ordered Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Received Outers'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7a6b89eb-1133-4db9-9855-842284e7b7c5
+		summarizeBy: sum
+		sourceColumn: Received Outers
+
+		annotation SummarizationSetBy = Automatic
+
+	column Package
+		dataType: string
+		lineageTag: 9aeee6e2-6392-4c1e-a852-73dfd89ad825
+		summarizeBy: none
+		sourceColumn: Package
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Is Order Finalized'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0e0091aa-802d-4501-8656-bc6a51ca8cea
+		summarizeBy: none
+		sourceColumn: Is Order Finalized
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Supplier ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d7a2d96-99e8-4800-9d30-29fb8d8e69bb
+		summarizeBy: count
+		sourceColumn: WWI Supplier ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Stock Item ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 55fb7abb-117a-45d5-8297-5a81653bf367
+		summarizeBy: count
+		sourceColumn: WWI Stock Item ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Modified When'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a875a102-ad86-4c3c-9c73-e1df7aa768e5
+		summarizeBy: none
+		sourceColumn: Last Modified When
+
+		variation Variation
+			isDefault
+			relationship: 98f50dd5-7338-409c-b1fd-7441fc2da0b8
+			defaultHierarchy: LocalDateTable_fd4b78be-85c8-4de2-8ef6-06d000cda5c3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Integration Purchase_Staging' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-HL02RKLV\SQLEXPRESS01", "WideWorldImportersDW"),
+				    Integration_Purchase_Staging = Source{[Schema="Integration",Item="Purchase_Staging"]}[Data]
+				in
+				    Integration_Purchase_Staging
+
+	annotation PBI_ResultType = Table
+

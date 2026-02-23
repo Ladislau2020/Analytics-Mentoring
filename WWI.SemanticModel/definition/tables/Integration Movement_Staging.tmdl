@@ -1,0 +1,161 @@
+table 'Integration Movement_Staging'
+	lineageTag: d8d2d375-fd05-42f5-a8b9-452bd50c799f
+
+	column 'Movement Staging Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 99b7eaf1-d489-401b-b506-6e5bee9c61b1
+		summarizeBy: count
+		sourceColumn: Movement Staging Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Key'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7fdcd623-ffd0-4446-92d5-adb635f160d8
+		summarizeBy: none
+		sourceColumn: Date Key
+
+		variation Variation
+			isDefault
+			relationship: c1e87738-7f07-4eb5-8c19-59ad0108c5fb
+			defaultHierarchy: LocalDateTable_d161de60-4fc4-40e3-90a0-2c264dcb73c0.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Stock Item Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: c5738706-9808-4312-8512-5700486b8726
+		summarizeBy: count
+		sourceColumn: Stock Item Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Customer Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: d5f6b3c7-9b57-4e0f-b11d-345e42473793
+		summarizeBy: count
+		sourceColumn: Customer Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Supplier Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 374e5d4d-2bda-4275-9349-8d1bc9cab224
+		summarizeBy: count
+		sourceColumn: Supplier Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Type Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 5671dd71-5fa4-4a0f-8bb8-458e64b39929
+		summarizeBy: count
+		sourceColumn: Transaction Type Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Stock Item Transaction ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: a1358c6f-809f-4826-9f0e-344249ba1498
+		summarizeBy: count
+		sourceColumn: WWI Stock Item Transaction ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Invoice ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: c1d0b63b-725d-405b-82b8-890591581f8c
+		summarizeBy: count
+		sourceColumn: WWI Invoice ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Purchase Order ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: c8954ee2-e411-4161-8cb4-70d4ac5351ec
+		summarizeBy: count
+		sourceColumn: WWI Purchase Order ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e4d352c-4b8a-4518-88cc-44bab5c07d9b
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Stock Item ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ecb108e-045e-420a-81d5-40b2706719f0
+		summarizeBy: count
+		sourceColumn: WWI Stock Item ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Customer ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7391f5da-6903-484e-9404-0560de1c460f
+		summarizeBy: count
+		sourceColumn: WWI Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Supplier ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2229ddbf-ed36-4aae-9817-c6ec4da724e6
+		summarizeBy: count
+		sourceColumn: WWI Supplier ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Transaction Type ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 82cabd20-a68a-4bfc-8671-9afc4ff427d4
+		summarizeBy: count
+		sourceColumn: WWI Transaction Type ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Modifed When'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 886aefe3-311e-4709-8deb-62c9f118ecab
+		summarizeBy: none
+		sourceColumn: Last Modifed When
+
+		variation Variation
+			isDefault
+			relationship: 498f7e72-0def-4457-afac-fbf004889f5c
+			defaultHierarchy: LocalDateTable_a43c9b22-dfc6-409d-9873-2cdad1cb1701.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Integration Movement_Staging' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-HL02RKLV\SQLEXPRESS01", "WideWorldImportersDW"),
+				    Integration_Movement_Staging = Source{[Schema="Integration",Item="Movement_Staging"]}[Data]
+				in
+				    Integration_Movement_Staging
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,236 @@
+table 'Integration Transaction_Staging'
+	lineageTag: 1b02f917-1740-4155-b312-5f6beb6670eb
+
+	column 'Transaction Staging Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 55b11d3c-1d01-4fa9-b3ff-e4fc96db7651
+		summarizeBy: count
+		sourceColumn: Transaction Staging Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date Key'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f55c3ab9-2c06-405a-be0c-67b62ed83a54
+		summarizeBy: none
+		sourceColumn: Date Key
+
+		variation Variation
+			isDefault
+			relationship: d3ba3175-2fd6-45f5-ab8e-4db1553d311f
+			defaultHierarchy: LocalDateTable_e580a81b-6e93-4550-945e-adeefc3b12e1.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Customer Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: aa9a5b57-3023-422f-b19d-96e39a7946fb
+		summarizeBy: count
+		sourceColumn: Customer Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Bill To Customer Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 3fba7013-41ba-4c20-bd53-afbaf068f3d8
+		summarizeBy: count
+		sourceColumn: Bill To Customer Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Supplier Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 558b98c5-a224-4ed2-a462-44d159e6bcb6
+		summarizeBy: count
+		sourceColumn: Supplier Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Transaction Type Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: fb6a52b2-7e91-4647-a136-3cffd153d020
+		summarizeBy: count
+		sourceColumn: Transaction Type Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Payment Method Key'
+		dataType: int64
+		formatString: 0
+		lineageTag: 268467de-29f1-413a-8246-2eb9093da710
+		summarizeBy: count
+		sourceColumn: Payment Method Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Customer Transaction ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: a7a3b8de-ec26-43e6-ba67-0cc8d9942f7b
+		summarizeBy: count
+		sourceColumn: WWI Customer Transaction ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Supplier Transaction ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c5c7dd3-c327-44bb-8b08-837cd867d309
+		summarizeBy: count
+		sourceColumn: WWI Supplier Transaction ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Invoice ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: bfc98f14-67f4-46fc-83b8-50367bec2e6b
+		summarizeBy: count
+		sourceColumn: WWI Invoice ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Purchase Order ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 918323d9-24ca-4974-bd67-a31fc22b1299
+		summarizeBy: count
+		sourceColumn: WWI Purchase Order ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Supplier Invoice Number'
+		dataType: string
+		lineageTag: b0062502-ce60-47f2-aeeb-50e82874b3bf
+		summarizeBy: none
+		sourceColumn: Supplier Invoice Number
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Excluding Tax'
+		dataType: double
+		lineageTag: 3cc8f569-ae06-45bd-ad07-f548ee7ec0b5
+		summarizeBy: sum
+		sourceColumn: Total Excluding Tax
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Tax Amount'
+		dataType: double
+		lineageTag: 8e86f742-532a-4b19-8064-3a76685ebadf
+		summarizeBy: sum
+		sourceColumn: Tax Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Total Including Tax'
+		dataType: double
+		lineageTag: 6d37401b-50a7-4237-865b-dee7acffb54c
+		summarizeBy: sum
+		sourceColumn: Total Including Tax
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Outstanding Balance'
+		dataType: double
+		lineageTag: 4749fb64-da95-4a1d-a9da-a2e74ef856e9
+		summarizeBy: sum
+		sourceColumn: Outstanding Balance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Is Finalized'
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9669e162-e2b9-47be-aae3-b3a154892ee2
+		summarizeBy: none
+		sourceColumn: Is Finalized
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Customer ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: a36179ba-5f33-4414-8890-96b1a8e3c6d5
+		summarizeBy: count
+		sourceColumn: WWI Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Bill To Customer ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: 48347849-5afd-45ee-bd48-b14aa5ae23a4
+		summarizeBy: count
+		sourceColumn: WWI Bill To Customer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Supplier ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: f35e268f-cc88-4a87-ab31-38c1fcc4e660
+		summarizeBy: count
+		sourceColumn: WWI Supplier ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Transaction Type ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: b4345587-baf0-46d1-8952-2fca44d77f02
+		summarizeBy: count
+		sourceColumn: WWI Transaction Type ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'WWI Payment Method ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: b0ce0e58-cc55-49e7-9253-90b0e2e5a85a
+		summarizeBy: count
+		sourceColumn: WWI Payment Method ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Last Modified When'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7f1a29f2-9016-4db5-82b2-5142fd5bcaad
+		summarizeBy: none
+		sourceColumn: Last Modified When
+
+		variation Variation
+			isDefault
+			relationship: 49b277b4-0d44-470f-ab26-c1f16b1d39a9
+			defaultHierarchy: LocalDateTable_6e934832-e776-4be6-981e-b58c961a5a1b.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Integration Transaction_Staging' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-HL02RKLV\SQLEXPRESS01", "WideWorldImportersDW"),
+				    Integration_Transaction_Staging = Source{[Schema="Integration",Item="Transaction_Staging"]}[Data]
+				in
+				    Integration_Transaction_Staging
+
+	annotation PBI_ResultType = Table
+

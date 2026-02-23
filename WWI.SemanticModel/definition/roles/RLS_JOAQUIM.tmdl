@@ -1,0 +1,7 @@
+role RLS_JOAQUIM
+	modelPermission: read
+
+	tablePermission Security_DimensionCustomer = [Email] = USERPRINCIPALNAME()
+
+	annotation PBI_Id = 07f25c43483642edbb5c8003a1249546
+

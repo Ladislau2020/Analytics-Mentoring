@@ -1,0 +1,9 @@
+role Estatico
+	modelPermission: read
+
+	tablePermission 'Dimension City' = [City] == "Luanda"
+
+	tablePermission Security_DimensionCustomer = [Email] = USERPRINCIPALNAME()
+
+	annotation PBI_Id = 2b3605213e4444c9af060e78ae9ac7a1
+

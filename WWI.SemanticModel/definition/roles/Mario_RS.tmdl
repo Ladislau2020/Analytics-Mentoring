@@ -1,0 +1,5 @@
+role Mario_RS
+	modelPermission: read
+
+	annotation PBI_Id = 7dd765fd98cc4128b4c4f5eda26b00a1
+

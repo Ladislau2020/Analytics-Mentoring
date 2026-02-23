@@ -1,0 +1,36 @@
+table 'Integration ETL Cutoff'
+	lineageTag: c8ba84ad-23f9-43e7-a8c9-51e541af3d39
+
+	column 'Table Name'
+		dataType: string
+		lineageTag: 732ce3e5-9a6b-4b15-bf7a-1ba8690bf566
+		summarizeBy: none
+		sourceColumn: Table Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cutoff Time'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 4e91c9ae-7f57-4168-9424-26935921352d
+		summarizeBy: none
+		sourceColumn: Cutoff Time
+
+		variation Variation
+			isDefault
+			relationship: ec60bac3-7881-4244-a5cb-a360fb580e46
+			defaultHierarchy: LocalDateTable_bd73b3d4-ce42-48f4-887f-c653e7b0d042.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Integration ETL Cutoff' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("LAPTOP-HL02RKLV\SQLEXPRESS01", "WideWorldImportersDW"),
+				    #"Integration_ETL Cutoff" = Source{[Schema="Integration",Item="ETL Cutoff"]}[Data]
+				in
+				    #"Integration_ETL Cutoff"
+
+	annotation PBI_ResultType = Table
+
