@@ -90,8 +90,6 @@ ref table LocalDateTable_cf8127db-d037-49d5-bb5d-597460d4e53b
 ref table 'Integration GenerateDateDimensionColumns'
 ref table LocalDateTable_b0b3dbb9-756d-4208-b1a2-4622dc365dea
 ref table 1_Medidas
-ref table Tabela
-ref table 'Tabela 2'
 ref table Security_DimensionCustomer
 
 ref role Estatico

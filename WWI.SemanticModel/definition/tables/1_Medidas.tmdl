@@ -221,6 +221,35 @@ table 1_Medidas
 		displayFolder: Angelino
 		lineageTag: bddb9945-fb44-4792-9a8a-2803cb1d0907
 
+	measure 'Rank Product (Stock)' = ```
+			
+			    RANKX (
+			        ALL ( 'Dimension Stock Item'[Stock Item] ),
+			        [Total Quantity Sold],
+			        ,
+			        DESC
+			    )
+			```
+		displayFolder: Abel
+		lineageTag: b922b7d7-ce6e-4296-961d-d5bc3a806c23
+
+	measure 'Total Quantity Sold' = ```
+			
+			    SUM ( 'Fact Sale'[Quantity] )
+			```
+		formatString: 0
+		displayFolder: Abel
+		lineageTag: 710e10ec-1d40-4502-9972-fb681052a10f
+
+	measure 'Total Sales' = ```
+			
+			    SUM ( 'Fact Sale'[Total Including Tax] )
+			```
+		displayFolder: Abel
+		lineageTag: c732d9cc-1875-44fc-91d2-3fcf4f89b3a2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	column Value
 		formatString: 0
 		lineageTag: 07160c86-beb8-4845-a1b3-44ae35c30bd9
